@@ -1,980 +1,1108 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Viña Concha y Toro S.A. | Gestión de Talento Humano Internacional y Comercio Exterior</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans-Serif) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Academic & Business Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión del Talento Humano Internacional | Viña Concha y Toro S.A.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Paleta base Azul Institucional Formal (Estilo OROMEX) */
+      --navy-dark: #09192F;
+      --navy-primary: #0F2C59;
+      --blue-steel: #1E4E8C;
+      --bg-page: #F2F5FA;
+      --bg-card: #FFFFFF;
+      --bg-tint: #F7F9FC;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-light: #DCE3EE;
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        burgundy: {
-                            DEFAULT: '#5B1A26',
-                            dark: '#3E1019',
-                            light: '#7A2535',
-                            soft: '#F7EFF1'
-                        },
-                        champagne: {
-                            DEFAULT: '#C5A059',
-                            dark: '#A3803D',
-                            light: '#DFC58E',
-                            soft: '#FAF5EB'
-                        },
-                        slatecorp: {
-                            DEFAULT: '#1E242B',
-                            muted: '#4A5568',
-                            light: '#E2E8F0'
-                        },
-                        parchment: '#FAF8F5'
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+      /* Indicadores Problema / Solución */
+      --prob-bg: #FEF2F2;
+      --prob-border: #DC2626;
+      --prob-text: #991B1B;
+      --sol-bg: #EFF6FF;
+      --sol-border: #1D4ED8;
+      --sol-text: #1E3A8A;
 
-    <style>
-        body {
-            background-color: #FAF8F5;
-            color: #1E242B;
-            font-family: 'Inter', sans-serif;
-        }
+      /* 5 Variaciones de tonos azules por integrante */
+      --b1-color: #0F2C59;   /* Azul Marino - Jesús */
+      --b1-soft: #EBF1F9;
+      --b2-color: #1D63B8;   /* Azul Cobalto - Claudia */
+      --b2-soft: #EBF4FF;
+      --b3-color: #0E7490;   /* Azul Cerceta - Mireya */
+      --b3-soft: #ECFEFF;
+      --b4-color: #3730A3;   /* Azul Índigo - Alondra */
+      --b4-soft: #EEF2FF;
+      --b5-color: #2B4C65;   /* Azul Pizarra - Viktoria */
+      --b5-soft: #EDF2F7;
+    }
 
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FAF8F5;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #C5A059;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #5B1A26;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Tab transitions */
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.35s ease-out;
-        }
-        .tab-content.active {
-            display: block;
-        }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    h1, h2 {
+      font-family: 'Merriweather', serif;
+      letter-spacing: -0.015em;
+    }
 
-        /* Print Styles for Academic PDF/Print Export */
-        @media print {
-            body {
-                background-color: #FFFFFF !important;
-                color: #000000 !important;
-                font-size: 11pt;
-            }
-            aside, .no-print, #mobile-header, .pillar-tabs-nav {
-                display: none !important;
-            }
-            main {
-                margin-left: 0 !important;
-                padding: 0 !important;
-                width: 100% !important;
-            }
-            .tab-content {
-                display: block !important;
-                margin-bottom: 2rem !important;
-                page-break-inside: avoid;
-            }
-            .print-break {
-                page-break-before: always;
-            }
-            .shadow-sm, .shadow-md, .shadow-lg {
-                box-shadow: none !important;
-                border: 1px solid #CBD5E1 !important;
-            }
-            table {
-                font-size: 9pt !important;
-                width: 100% !important;
-            }
-            tr {
-                page-break-inside: avoid;
-            }
-        }
-    </style>
+    /* Barra superior de selección de color */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0.7rem 1.5rem;
+      box-shadow: 0 2px 12px rgba(9, 25, 47, 0.06);
+    }
+
+    .top-bar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .bar-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+
+    .color-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      border: 1.5px solid var(--border-light);
+      border-radius: 6px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.18s ease;
+      background: #FFF;
+      color: var(--text-main);
+    }
+
+    .pill:hover { border-color: var(--blue-steel); }
+
+    .pill .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .pill.active {
+      color: #FFF;
+      box-shadow: 0 2px 8px rgba(9, 25, 47, 0.18);
+    }
+
+    .pill[data-filter="all"].active { background: var(--navy-dark); border-color: var(--navy-dark); }
+    .pill[data-filter="b1"] .swatch { background: var(--b1-color); }
+    .pill[data-filter="b1"].active { background: var(--b1-color); border-color: var(--b1-color); }
+    .pill[data-filter="b2"] .swatch { background: var(--b2-color); }
+    .pill[data-filter="b2"].active { background: var(--b2-color); border-color: var(--b2-color); }
+    .pill[data-filter="b3"] .swatch { background: var(--b3-color); }
+    .pill[data-filter="b3"].active { background: var(--b3-color); border-color: var(--b3-color); }
+    .pill[data-filter="b4"] .swatch { background: var(--b4-color); }
+    .pill[data-filter="b4"].active { background: var(--b4-color); border-color: var(--b4-color); }
+    .pill[data-filter="b5"] .swatch { background: var(--b5-color); }
+    .pill[data-filter="b5"].active { background: var(--b5-color); border-color: var(--b5-color); }
+
+    .btn-print {
+      background: var(--navy-primary);
+      color: #FFF;
+      border: none;
+      border-radius: 6px;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Portada Corporativa Azul */
+    .hero {
+      max-width: 1240px;
+      margin: 1.75rem auto 1.25rem;
+      padding: 2.35rem 2.25rem;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 60%, var(--blue-steel) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(9, 25, 47, 0.18);
+      border-bottom: 4px solid #38BDF8;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #BAE6FD;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 0.28rem 0.8rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: 2.25rem;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: #CBD5E1;
+      max-width: 860px;
+      font-size: 0.96rem;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.85rem;
+    }
+
+    /* Cuadro Maestro Problema vs Solución */
+    .master-axis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .axis-card {
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+      border: 1px solid var(--border-light);
+      background: #FFF;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .axis-card.problem {
+      border-left: 6px solid var(--prob-border);
+      background: linear-gradient(to right, var(--prob-bg), #FFFFFF 35%);
+    }
+
+    .axis-card.solution {
+      border-left: 6px solid var(--sol-border);
+      background: linear-gradient(to right, var(--sol-bg), #FFFFFF 35%);
+    }
+
+    .axis-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.22rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.55rem;
+    }
+
+    .badge-prob { background: #FEE2E2; color: var(--prob-text); }
+    .badge-sol { background: #DBEAFE; color: var(--sol-text); }
+
+    .axis-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.55rem;
+      color: var(--text-main);
+    }
+
+    .axis-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    .axis-card ul li { margin-bottom: 0.4rem; }
+
+    /* Caja Problema -> Solución dentro de cada bloque */
+    .ps-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .ps-box {
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+      font-size: 0.88rem;
+    }
+
+    .ps-box.p {
+      background: var(--prob-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--prob-border);
+    }
+
+    .ps-box.s {
+      background: var(--sol-bg);
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--sol-border);
+    }
+
+    .ps-box strong.lbl-p { color: var(--prob-text); display: block; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+    .ps-box strong.lbl-s { color: var(--sol-text); display: block; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+
+    /* Bloques temáticos por variación de azul */
+    .topic-block {
+      background: var(--bg-card);
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      border-top: 6px solid var(--navy-primary);
+      padding: 2rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      transition: opacity 0.22s ease;
+    }
+
+    .topic-block.dimmed {
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .topic-block[data-block="b1"] { border-top-color: var(--b1-color); }
+    .topic-block[data-block="b2"] { border-top-color: var(--b2-color); }
+    .topic-block[data-block="b3"] { border-top-color: var(--b3-color); }
+    .topic-block[data-block="b4"] { border-top-color: var(--b4-color); }
+    .topic-block[data-block="b5"] { border-top-color: var(--b5-color); }
+
+    .block-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .block-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      color: #FFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .b1-bg { background: var(--b1-color); }
+    .b2-bg { background: var(--b2-color); }
+    .b3-bg { background: var(--b3-color); }
+    .b4-bg { background: var(--b4-color); }
+    .b5-bg { background: var(--b5-color); }
+
+    .block-header h2 {
+      font-size: 1.5rem;
+      color: var(--text-main);
+    }
+
+    .sub-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      margin: 1.35rem 0 0.65rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sub-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .b1-accent { color: var(--b1-color); }
+    .b2-accent { color: var(--b2-color); }
+    .b3-accent { color: var(--b3-color); }
+    .b4-accent { color: var(--b4-color); }
+    .b5-accent { color: var(--b5-color); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .data-card {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 1.2rem;
+    }
+
+    .data-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+      color: var(--text-main);
+    }
+
+    .data-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .data-card ul li { margin-bottom: 0.42rem; }
+
+    /* Fichas rápidas de memorización */
+    .memory-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mem-item {
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .mem-b1 { background: var(--b1-soft); border-left: 4px solid var(--b1-color); }
+    .mem-b2 { background: var(--b2-soft); border-left: 4px solid var(--b2-color); }
+    .mem-b3 { background: var(--b3-soft); border-left: 4px solid var(--b3-color); }
+    .mem-b4 { background: var(--b4-soft); border-left: 4px solid var(--b4-color); }
+    .mem-b5 { background: var(--b5-soft); border-left: 4px solid var(--b5-color); }
+
+    .mem-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .mem-lbl {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Organigrama formal */
+    .org-box {
+      margin-top: 1.2rem;
+      background: var(--bg-tint);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 1.2rem;
+    }
+
+    .org-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .org-node {
+      background: #FFF;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 0.55rem 1.05rem;
+      text-align: center;
+      font-size: 0.83rem;
+    }
+
+    .org-node.ceo {
+      background: var(--b1-color);
+      color: #FFF;
+      border-color: var(--b1-color);
+    }
+
+    .org-node.hr {
+      background: var(--b1-soft);
+      border: 2px solid var(--b1-color);
+    }
+
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+    }
+
+    /* Tablas */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      background: #FFF;
+    }
+
+    th {
+      color: #FFF;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      font-weight: 600;
+    }
+
+    .th-b2 { background: var(--b2-color); }
+    .th-b3 { background: var(--b3-color); }
+    .th-b4 { background: var(--b4-color); }
+
+    td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #F8FAFC; }
+
+    /* Pestañas aduaneras */
+    .customs-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.8rem 0;
+    }
+
+    .c-tab {
+      background: #FFF;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .c-tab.active {
+      background: var(--b4-color);
+      color: #FFF;
+      border-color: var(--b4-color);
+    }
+
+    .customs-panel {
+      background: var(--b4-soft);
+      border: 1px solid rgba(55, 48, 163, 0.2);
+      border-radius: 10px;
+      padding: 1.15rem;
+      font-size: 0.88rem;
+    }
+
+    .customs-panel ul {
+      padding-left: 1.2rem;
+      margin-top: 0.45rem;
+      color: var(--text-main);
+    }
+
+    .customs-panel ul li { margin-bottom: 0.35rem; }
+
+    @media print {
+      .top-bar, .customs-tabs { display: none; }
+      .topic-block, .axis-card { break-inside: avoid; opacity: 1 !important; }
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-burgundy selection:text-white">
+<body>
 
-    <!-- Mobile Top Navigation Header -->
-    <header id="mobile-header" class="lg:hidden sticky top-0 z-40 bg-slatecorp text-white px-4 py-3 flex items-center justify-between shadow-md border-b border-champagne/30">
-        <div class="flex items-center space-x-3">
-            <div class="w-9 h-9 rounded-lg bg-burgundy flex items-center justify-center border border-champagne/60">
-                <i class="fa-solid fa-wine-glass text-champagne text-sm"></i>
-            </div>
-            <div>
-                <h1 class="font-serif text-sm font-bold tracking-wide text-white">Viña Concha y Toro S.A.</h1>
-                <p class="text-[10px] text-champagne uppercase tracking-wider">Proyecto GTHI & Comercio Exterior</p>
-            </div>
+  <!-- Barra de selección por código de color -->
+  <nav class="top-bar" aria-label="Filtro por color">
+    <div class="top-bar-inner">
+      <span class="bar-label">Código de Color por Integrante:</span>
+      <div class="color-pills">
+        <button class="pill active" data-filter="all">Vista Completa</button>
+        <button class="pill" data-filter="b1"><span class="swatch"></span>Jesús</button>
+        <button class="pill" data-filter="b2"><span class="swatch"></span>Claudia</button>
+        <button class="pill" data-filter="b3"><span class="swatch"></span>Mireya</button>
+        <button class="pill" data-filter="b4"><span class="swatch"></span>Alondra</button>
+        <button class="pill" data-filter="b5"><span class="swatch"></span>Viktoria</button>
+      </div>
+      <button class="btn-print" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+  </nav>
+
+  <!-- Portada Corporativa -->
+  <header class="hero">
+    <span class="hero-tag">Gestión del Talento Humano Internacional</span>
+    <h1>Viña Concha y Toro S.A.</h1>
+    <p>Diagnóstico del choque cultural y legal entre la casa matriz (Chile) y la filial comercial (México), y diseño de soluciones en Gestión del Talento Humano.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- EJE CENTRAL: PROBLEMA VS SOLUCIÓN -->
+    <section class="master-axis">
+      <div class="axis-card problem">
+        <span class="axis-badge badge-prob">El Problema Central</span>
+        <h3>Riesgo de Etnocentrismo Laboral y Cultural (Chile → México)</h3>
+        <ul>
+          <li><strong>Incumplimiento legal:</strong> Aplicar en México la jornada chilena (42 h) o el pago de horas extra al 150% viola la Ley Federal del Trabajo (48 h, horas extra al 200%/300% y constancias DC-3).</li>
+          <li><strong>Parálisis operativa y rotación:</strong> Ignorar la <em>Ley Seca</em> electoral o fechas de alto peso cultural mexicano (10 de mayo, 2 de noviembre, 12 de diciembre) desmotiva al personal y frena promociones.</li>
+          <li><strong>Fallas aduaneras y de calidad:</strong> Falta de capacitación local detiene embarques (NOM-142, marbetes SAT), mientras que la falta de movilidad técnica compromete la calidad del vino.</li>
+        </ul>
+      </div>
+
+      <div class="axis-card solution">
+        <span class="axis-badge badge-sol">La Solución Estratégica</span>
+        <h3>Modelo Transnacional de Gestión del Talento Humano</h3>
+        <ul>
+          <li><strong>Estandarización Global (Enología y Ética):</strong> Expatriación selectiva de enólogos chilenos (PCNs), evaluación 360°, metas sustentables Empresa B y control notarial de mermas (SII).</li>
+          <li><strong>Tropicalización Local (Filial México):</strong> Contratación de talento mexicano (HCNs) en ventas y aduanas, adaptación de nóminas/turnos a la LFT y reasignación operativa en Ley Seca.</li>
+          <li><strong>Capacitación Dual:</strong> Formación digital y técnica corporativa (233,948 h en 2025) combinada con cumplimiento legal mexicano (Art. 153-A LFT y normativa aduanera).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOQUE 1 (AZUL MARINO - JESÚS) -->
+    <section class="topic-block" data-block="b1">
+      <div class="block-header">
+        <div class="block-num b1-bg">01</div>
+        <h2>Historia, Presencia Global y Organigrama Corporativo</h2>
+      </div>
+
+      <div class="ps-strip">
+        <div class="ps-box p">
+          <strong class="lbl-p">Problema Operativo</strong>
+          Coordinar una plantilla permanente (~3,500+ empleados) más miles de trabajadores agrícolas temporales de vendimia (febrero–mayo) a través de 3 países productores y +130 mercados comerciales.
         </div>
-        <button id="mobile-menu-btn" aria-label="Abrir menú" class="p-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-champagne focus:outline-none">
-            <i class="fa-solid fa-bars text-lg"></i>
-        </button>
-    </header>
+        <div class="ps-box s">
+          <strong class="lbl-s">Solución Organizacional</strong>
+          Estructura vertical dirigida desde Chile (CEO Eduardo Guilisasti y Gestión de Personas con Pegly Holod) con gerencias regionales especializadas y filiales comerciales locales en México.
+        </div>
+      </div>
 
-    <!-- Mobile Drawer Overlay -->
-    <div id="mobile-overlay" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden backdrop-blur-xs"></div>
+      <div class="memory-strip">
+        <div class="mem-item mem-b1">
+          <div class="mem-val">1883</div>
+          <div class="mem-lbl">Fundación en Valle del Maipo, Chile (Don Melchor Concha y Toro)</div>
+        </div>
+        <div class="mem-item mem-b1">
+          <div class="mem-val">+130 Países</div>
+          <div class="mem-lbl">Presencia comercial global con oficinas propias en mercados clave</div>
+        </div>
+        <div class="mem-item mem-b1">
+          <div class="mem-val">3 Orígenes</div>
+          <div class="mem-lbl">Producción en Chile, Argentina (Trivento) y EE. UU. (Bonterra)</div>
+        </div>
+        <div class="mem-item mem-b1">
+          <div class="mem-val">Feb – May</div>
+          <div class="mem-lbl">Temporada de vendimia con contratación agrícola estacional</div>
+        </div>
+      </div>
 
-    <!-- Sidebar Navigation (Fixed on Desktop, Drawer on Mobile) -->
-    <aside id="sidebar" class="fixed top-0 left-0 z-50 h-screen w-72 bg-slatecorp text-white flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 border-r border-champagne/25 shadow-xl">
-        <div>
-            <!-- Brand / Academic Header -->
-            <div class="p-6 border-b border-white/10 bg-gradient-to-b from-burgundy-dark to-slatecorp">
-                <div class="flex items-center justify-between lg:justify-start gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-burgundy flex items-center justify-center border border-champagne shadow-inner shrink-0">
-                        <i class="fa-solid fa-globe text-champagne text-xl"></i>
-                    </div>
-                    <div>
-                        <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne block">Informe Ejecutivo</span>
-                        <h2 class="font-serif text-lg font-bold leading-tight text-white">Viña Concha y Toro</h2>
-                    </div>
-                    <button id="close-sidebar-btn" class="lg:hidden text-gray-400 hover:text-white p-2">
-                        <i class="fa-solid fa-xmark text-lg"></i>
-                    </button>
-                </div>
-                <p class="mt-3 text-xs text-gray-300 leading-relaxed border-t border-white/10 pt-3">
-                    Cátedra: <strong class="text-white">Gestión del Talento Humano Internacional y Comercio Exterior</strong>
-                </p>
-            </div>
-
-            <!-- Navigation Links -->
-            <nav class="p-4 space-y-1.5 overflow-y-auto max-h-[calc(100vh-230px)]">
-                <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-champagne/80 mb-2">Parte I: Perfil & Exportación</p>
-                <a href="#resumen-ejecutivo" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-burgundy/60 hover:text-white transition">
-                    <i class="fa-solid fa-chart-pie w-4 text-champagne"></i>
-                    <span>Síntesis Ejecutiva</span>
-                </a>
-                <a href="#parte1-oferta" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-burgundy/60 hover:text-white transition">
-                    <i class="fa-solid fa-wine-bottle w-4 text-champagne"></i>
-                    <span>1.1 Portafolio de Marcas</span>
-                </a>
-                <a href="#parte1-ubicacion-mercados" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-burgundy/60 hover:text-white transition">
-                    <i class="fa-solid fa-earth-americas w-4 text-champagne"></i>
-                    <span>1.2 Ubicación, Plantilla & Mercados</span>
-                </a>
-
-                <div class="pt-4 pb-1">
-                    <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-champagne/80 mb-2">Parte II: Diseño de GTHI</p>
-                </div>
-                <a href="#parte2-gthi" onclick="activatePillar('pilar1')" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-burgundy/60 hover:text-white transition">
-                    <i class="fa-solid fa-compass w-4 text-champagne"></i>
-                    <span>2.1 Enfoque EPRG</span>
-                </a>
-                <a href="#parte2-gthi" onclick="activatePillar('pilar2')" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-burgundy/60 hover:text-white transition">
-                    <i class="fa-solid fa-plane-departure w-4 text-champagne"></i>
-                    <span>2.2 Reclutamiento & Movilidad</span>
-                </a>
-                <a href="#parte2-gthi" onclick="activatePillar('pilar3')" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-burgundy/60 hover:text-white transition">
-                    <i class="fa-solid fa-graduation-cap w-4 text-champagne"></i>
-                    <span>2.3 Capacitación Intercultural</span>
-                </a>
-                <a href="#parte2-gthi" onclick="activatePillar('pilar4')" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-burgundy/60 hover:text-white transition">
-                    <i class="fa-solid fa-coins w-4 text-champagne"></i>
-                    <span>2.4 Compensación & Expatriación</span>
-                </a>
-                <a href="#parte2-gthi" onclick="activatePillar('pilar5')" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-burgundy/60 hover:text-white transition">
-                    <i class="fa-solid fa-seedling w-4 text-champagne"></i>
-                    <span>2.5 Desempeño & Cultura B Corp</span>
-                </a>
-                <a href="#matriz-comparativa" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-burgundy/60 hover:text-white transition">
-                    <i class="fa-solid fa-table-columns w-4 text-champagne"></i>
-                    <span>Matriz Comparativa por Sede</span>
-                </a>
-            </nav>
+      <div class="grid-3">
+        <div class="data-card">
+          <h3>Datos Históricos Clave</h3>
+          <ul>
+            <li><strong>1883:</strong> Fundación en Pirque, Valle del Maipo (Chile), introduciendo cepas nobles de Burdeos, Francia (Cabernet Sauvignon, Sauvignon Blanc, Merlot y Carmenère).</li>
+            <li><strong>Marca Emblema:</strong> Creación de <em>Casillero del Diablo</em> como reserva privada; principal motor de posicionamiento internacional.</li>
+            <li><strong>Integración Vertical:</strong> Control directo desde el cultivo agrícola y vinificación hasta la distribución en filiales extranjeras.</li>
+          </ul>
         </div>
 
-        <!-- Bottom Action Bar -->
-        <div class="p-4 border-t border-white/10 bg-slatecorp">
-            <button onclick="prepareAndPrint()" class="w-full py-2.5 px-4 rounded-xl bg-champagne hover:bg-champagne-dark text-slatecorp font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition shadow-md cursor-pointer">
-                <i class="fa-solid fa-print"></i>
-                <span>Exportar / Imprimir Informe</span>
-            </button>
-            <p class="text-[10px] text-center text-gray-400 mt-2.5">Formato Académico Universitario • 2026</p>
+        <div class="data-card">
+          <h3>Operación en México y Filiales</h3>
+          <ul>
+            <li><strong>Filial México:</strong> Empresas dedicadas a la importación, comercialización y distribución directa en autoservicios y centros de consumo.</li>
+            <li><strong>Alianza Productiva:</strong> Participación accionaria en <em>Tablas Taller Agrícola</em>, vinculada con la producción de vino mexicano.</li>
+            <li><strong>Red Comercial Propia:</strong> Filiales directas en Reino Unido, EE. UU., Brasil, México, Países Nórdicos y Asia.</li>
+          </ul>
         </div>
-    </aside>
 
-    <!-- Main Content Container -->
-    <main class="lg:ml-72 min-h-screen">
-        <!-- Executive Hero Banner -->
-        <section id="resumen-ejecutivo" class="bg-gradient-to-br from-burgundy-dark via-burgundy to-slatecorp text-white px-6 py-10 md:px-12 md:py-14 border-b-4 border-champagne relative overflow-hidden">
-            <!-- Decorative subtle geometric pattern -->
-            <div class="absolute right-0 top-0 opacity-10 pointer-events-none">
-                <i class="fa-solid fa-wine-glass-empty text-[260px] -mr-10 -mt-10 text-champagne"></i>
-            </div>
-
-            <div class="max-w-6xl mx-auto relative z-10">
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-champagne/40 text-champagne text-xs font-medium">
-                        <i class="fa-solid fa-award"></i>
-                        <span>Caso de Estudio Multinacional • Vitivinicultura & Comercio Exterior</span>
-                    </div>
-                    <button onclick="prepareAndPrint()" class="no-print hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium border border-white/20 transition cursor-pointer">
-                        <i class="fa-solid fa-file-pdf text-champagne"></i>
-                        <span>Vista Completa / PDF</span>
-                    </button>
-                </div>
-
-                <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight max-w-4xl">
-                    Gestión de Talento Humano Internacional y Comercio Exterior — Caso de Estudio: Viña Concha y Toro S.A.
-                </h1>
-                <p class="mt-4 text-gray-200 text-sm sm:text-base max-w-3xl leading-relaxed">
-                    Análisis estratégico del principal exportador de vino embotellado de Latinoamérica y referente vitivinícola global, integrando su operación productiva trinacional (Chile, Argentina y EE. UU.) con una arquitectura integral de Recursos Humanos Internacionales (GTHI) orientada a la comercialización en más de 130 países.
-                </p>
-
-                <!-- KPIs Dashboard Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
-                    <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-5 hover:border-champagne/60 transition">
-                        <div class="flex items-center justify-between text-champagne mb-2">
-                            <span class="text-xs font-semibold uppercase tracking-wider">Alcance Exportador</span>
-                            <i class="fa-solid fa-earth-americas text-lg"></i>
-                        </div>
-                        <div class="font-serif text-3xl font-bold text-white">+130 Países</div>
-                        <p class="text-xs text-gray-300 mt-1">Líder en exportación de vino embotellado desde Chile.</p>
-                    </div>
-
-                    <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-5 hover:border-champagne/60 transition">
-                        <div class="flex items-center justify-between text-champagne mb-2">
-                            <span class="text-xs font-semibold uppercase tracking-wider">Capital Humano</span>
-                            <i class="fa-solid fa-users text-lg"></i>
-                        </div>
-                        <div class="font-serif text-3xl font-bold text-white">3.300 – 3.600</div>
-                        <p class="text-xs text-gray-300 mt-1">Plantilla permanente + 1.200–1.800 temporeros de vendimia.</p>
-                    </div>
-
-                    <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-5 hover:border-champagne/60 transition">
-                        <div class="flex items-center justify-between text-champagne mb-2">
-                            <span class="text-xs font-semibold uppercase tracking-wider">Orígenes & Filiales</span>
-                            <i class="fa-solid fa-industry text-lg"></i>
-                        </div>
-                        <div class="font-serif text-3xl font-bold text-white">3 Orígenes / 12+</div>
-                        <p class="text-xs text-gray-300 mt-1">Producción en Chile, Argentina y EE. UU. + red comercial propia.</p>
-                    </div>
-
-                    <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-5 hover:border-champagne/60 transition">
-                        <div class="flex items-center justify-between text-champagne mb-2">
-                            <span class="text-xs font-semibold uppercase tracking-wider">Gobernanza ESG</span>
-                            <i class="fa-solid fa-leaf text-lg"></i>
-                        </div>
-                        <div class="font-serif text-3xl font-bold text-white">Empresa B</div>
-                        <p class="text-xs text-gray-300 mt-1">Certificación B Corp global y gestión sustentable integrada.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Main Body Wrapper -->
-        <div class="max-w-6xl mx-auto px-4 sm:px-8 md:px-12 py-10 space-y-14">
-
-            <!-- ===================================================================== -->
-            <!-- PARTE 1: PERFIL CORPORATIVO Y OPERACIÓN DE EXPORTACIÓN                -->
-            <!-- ===================================================================== -->
-            <section id="parte1-oferta" class="space-y-8">
-                <div class="border-b-2 border-burgundy/20 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-burgundy">Parte I • Caracterización Corporativa</span>
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatecorp mt-1">Perfil Corporativo y Operación de Exportación</h2>
-                    </div>
-                    <span class="text-xs font-medium text-slatecorp-muted bg-champagne-soft px-3 py-1 rounded-full border border-champagne/40">
-                        Integración Vertical • De la Viña a la Copa
-                    </span>
-                </div>
-
-                <!-- 1.1 Oferta Comercial y Portafolio de Marcas -->
-                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slatecorp-light space-y-6">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        <div>
-                            <h3 class="font-serif text-xl font-bold text-slatecorp">1. Oferta Comercial y Portafolio de Marcas (Estrategia de Premiumización)</h3>
-                            <p class="text-sm text-slatecorp-muted mt-1">
-                                Arquitectura de portafolio segmentada por origen enológico, posicionamiento de marca y canales internacionales de distribución.
-                            </p>
-                        </div>
-                        <!-- Interactive Segment Filter -->
-                        <div class="no-print flex items-center gap-2">
-                            <label for="segmentFilter" class="text-xs font-semibold text-slatecorp-muted">Filtrar categoría:</label>
-                            <select id="segmentFilter" onchange="filterPortfolioTable()" class="text-xs border border-gray-300 rounded-lg px-3 py-2 bg-parchment text-slatecorp font-medium focus:outline-none focus:border-burgundy">
-                                <option value="all">Todas las categorías</option>
-                                <option value="icono">Ícono / Ultra Premium</option>
-                                <option value="super">Súper Premium</option>
-                                <option value="premium">Premium / Global</option>
-                                <option value="masivo">Varietales / Consumo Masivo</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="overflow-x-auto rounded-xl border border-slatecorp-light">
-                        <table id="portfolioTable" class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slatecorp text-white text-xs uppercase tracking-wider">
-                                    <th class="py-3.5 px-4 font-semibold">Categoría Estratégica</th>
-                                    <th class="py-3.5 px-4 font-semibold">Marcas Principales</th>
-                                    <th class="py-3.5 px-4 font-semibold">Denominación / Origen</th>
-                                    <th class="py-3.5 px-4 font-semibold">Posicionamiento Comercial y Canal Exportador</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-200 text-sm">
-                                <tr data-segment="icono" class="hover:bg-burgundy-soft/40 transition">
-                                    <td class="py-4 px-4 align-top">
-                                        <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-burgundy text-white">Ícono / Ultra Premium</span>
-                                        <span class="block text-[11px] text-slatecorp-muted mt-1">Prestigio & Terroir</span>
-                                    </td>
-                                    <td class="py-4 px-4 align-top font-semibold text-slatecorp">
-                                        • Don Melchor<br>
-                                        • Almaviva <span class="text-xs font-normal text-burgundy">(JV con Baron Philippe de Rothschild)</span><br>
-                                        • Carmín de Peumo
-                                    </td>
-                                    <td class="py-4 px-4 align-top text-slatecorp-muted text-xs">
-                                        Puente Alto (D.O. Valle del Maipo) y Peumo (Valle de Cachapoal), Chile.
-                                    </td>
-                                    <td class="py-4 px-4 align-top text-xs text-slatecorp-muted leading-relaxed">
-                                        Vinos de alta gama distribuidos mediante circuitos especializados (<em>La Place de Bordeaux</em>, coleccionistas, alta gastronomía y canales On-Trade exclusivos en Asia, Europa y Norteamérica).
-                                    </td>
-                                </tr>
-                                <tr data-segment="super" class="hover:bg-champagne-soft/60 transition">
-                                    <td class="py-4 px-4 align-top">
-                                        <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-champagne text-slatecorp">Súper Premium</span>
-                                        <span class="block text-[11px] text-slatecorp-muted mt-1">Foco de Premiumización</span>
-                                    </td>
-                                    <td class="py-4 px-4 align-top font-semibold text-slatecorp">
-                                        • Marques de Casa Concha<br>
-                                        • Amelia<br>
-                                        • Trivento Golden Reserve
-                                    </td>
-                                    <td class="py-4 px-4 align-top text-slatecorp-muted text-xs">
-                                        Valles de Limarí, Casablanca, Maipo, Colchagua (Chile) y Luján de Cuyo / Valle de Uco (Argentina).
-                                    </td>
-                                    <td class="py-4 px-4 align-top text-xs text-slatecorp-muted leading-relaxed">
-                                        Pilar central de la estrategia de <strong>Premiumización</strong>: eleva el posicionamiento cualitativo del portafolio en tiendas especializadas, vinotecas y restauración internacional.
-                                    </td>
-                                </tr>
-                                <tr data-segment="premium" class="hover:bg-burgundy-soft/30 transition">
-                                    <td class="py-4 px-4 align-top">
-                                        <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-burgundy-light text-white">Premium / Global</span>
-                                        <span class="block text-[11px] text-slatecorp-muted mt-1">Marcas Insignia Globales</span>
-                                    </td>
-                                    <td class="py-4 px-4 align-top font-semibold text-slatecorp">
-                                        • Casillero del Diablo <span class="text-xs font-normal text-burgundy">(Marca bandera)</span><br>
-                                        • Trivento Reserve<br>
-                                        • Bonterra Organic
-                                    </td>
-                                    <td class="py-4 px-4 align-top text-slatecorp-muted text-xs">
-                                        Valle Central (Chile), Mendoza (Argentina) y Mendocino County (California, EE. UU.).
-                                    </td>
-                                    <td class="py-4 px-4 align-top text-xs text-slatecorp-muted leading-relaxed">
-                                        Marcas globales con alta recordación internacional, presencia consolidada en cadenas de supermercados (Off-Trade) y liderazgo en categorías específicas (Malbec argentino y vino orgánico en EE. UU.).
-                                    </td>
-                                </tr>
-                                <tr data-segment="masivo" class="hover:bg-gray-50 transition">
-                                    <td class="py-4 px-4 align-top">
-                                        <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-slatecorp text-white">Varietales / Consumo Masivo</span>
-                                        <span class="block text-[11px] text-slatecorp-muted mt-1">Cobertura y Escala</span>
-                                    </td>
-                                    <td class="py-4 px-4 align-top font-semibold text-slatecorp">
-                                        • Frontera<br>
-                                        • Sunrise
-                                    </td>
-                                    <td class="py-4 px-4 align-top text-slatecorp-muted text-xs">
-                                        Valle Central, Chile.
-                                    </td>
-                                    <td class="py-4 px-4 align-top text-xs text-slatecorp-muted leading-relaxed">
-                                        Aseguran eficiencia logística, escala operativa en plantas de embotellado y penetración masiva en mercados emergentes y retail de alta rotación.
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- 1.2 Ubicación Geográfica, 1.3 Capital Humano y 1.4 Mercados Internacionales -->
-                <div id="parte1-ubicacion-mercados" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- 1.2 Ubicación Geográfica e Infraestructura Global -->
-                    <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slatecorp-light space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-lg bg-burgundy text-white flex items-center justify-center">
-                                <i class="fa-solid fa-map-location-dot"></i>
-                            </div>
-                            <h3 class="font-serif text-xl font-bold text-slatecorp">2. Ubicación Geográfica e Infraestructura Global</h3>
-                        </div>
-
-                        <div class="space-y-3 text-xs sm:text-sm text-slatecorp-muted">
-                            <div class="p-3.5 rounded-xl bg-parchment border-l-4 border-burgundy">
-                                <strong class="text-slatecorp block">Sede Matriz Corporativa & Centro Histórico:</strong>
-                                Oficinas corporativas centrales en <strong>Las Condes, Santiago de Chile</strong>, y centro enoturístico, patrimonial y enológico histórico en <strong>Pirque</strong> (Valle del Maipo).
-                            </div>
-                            <div class="p-3.5 rounded-xl bg-parchment border-l-4 border-champagne">
-                                <strong class="text-slatecorp block">Orígenes Productivos Propios (3 Países):</strong>
-                                <ul class="list-disc list-inside mt-1 space-y-1">
-                                    <li><strong>Chile:</strong> Viñedos y bodegas distribuidos desde el Valle de Limarí hasta el Valle del Biobío, más el <em>Centro de Investigación e Innovación (CII)</em> en Maule.</li>
-                                    <li><strong>Argentina:</strong> Bodega <strong>Trivento</strong> ubicada en Maipú, Mendoza.</li>
-                                    <li><strong>Estados Unidos:</strong> <strong>Bonterra Organic Estates</strong> en Mendocino County, California.</li>
-                                </ul>
-                            </div>
-                            <div class="p-3.5 rounded-xl bg-parchment border-l-4 border-slatecorp">
-                                <strong class="text-slatecorp block">Red de 12+ Oficinas y Filiales de Distribución Propia:</strong>
-                                Presencia comercial directa mediante filiales operativas en mercados estratégicos: <strong>VCT UK</strong> (Reino Unido), <strong>VCT USA</strong> (Estados Unidos), <strong>VCT Nordics</strong> (Suecia, Noruega, Finlandia), <strong>VCT Asia</strong> (Shanghái, Singapur, Tokio), <strong>VCT Brasil</strong>, <strong>VCT México</strong>, Canadá y Centroamérica.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 1.3 Capital Humano & 1.4 Mercados Internacionales -->
-                    <div class="space-y-6">
-                        <!-- 1.3 Capital Humano -->
-                        <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slatecorp-light space-y-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-lg bg-champagne text-slatecorp flex items-center justify-center">
-                                    <i class="fa-solid fa-people-group"></i>
-                                </div>
-                                <h3 class="font-serif text-xl font-bold text-slatecorp">3. Capital Humano y Estructura de Plantilla</h3>
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div class="p-4 rounded-xl bg-burgundy-soft border border-burgundy/20">
-                                    <span class="text-xs font-bold uppercase text-burgundy">Plantilla Permanente</span>
-                                    <div class="font-serif text-2xl font-bold text-slatecorp mt-1">3.300 – 3.600</div>
-                                    <p class="text-xs text-slatecorp-muted mt-1">Colaboradores directos en áreas agrícolas, enológicas, industriales/embotellado, logística y oficinas comerciales globales.</p>
-                                </div>
-                                <div class="p-4 rounded-xl bg-champagne-soft border border-champagne/40">
-                                    <span class="text-xs font-bold uppercase text-champagne-dark">Dotación Temporal Vendimia</span>
-                                    <div class="font-serif text-2xl font-bold text-slatecorp mt-1">+1.200 a +1.800</div>
-                                    <p class="text-xs text-slatecorp-muted mt-1">Trabajadores temporeros estacionales durante cosecha en hemisferio sur (Feb–Abr) y hemisferio norte (Ago–Oct).</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 1.4 Mercados Internacionales -->
-                        <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slatecorp-light space-y-3">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-lg bg-slatecorp text-champagne flex items-center justify-center">
-                                    <i class="fa-solid fa-ship"></i>
-                                </div>
-                                <h3 class="font-serif text-xl font-bold text-slatecorp">4. Mercados Internacionales y Presencia Exportadora</h3>
-                            </div>
-                            <p class="text-xs sm:text-sm text-slatecorp-muted leading-relaxed">
-                                Exportación activa a <strong class="text-burgundy">más de 130 países</strong>, consolidando el liderazgo absoluto en exportación de vino embotellado desde Chile mediante distribución directa en los principales polos de consumo global:
-                            </p>
-                            <div class="flex flex-wrap gap-2 pt-1">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-burgundy text-white">Reino Unido (Hub Europeo)</span>
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slatecorp text-white">Estados Unidos</span>
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slatecorp text-white">Brasil</span>
-                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-parchment border border-gray-300 text-slatecorp">China / Asia-Pacífico</span>
-                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-parchment border border-gray-300 text-slatecorp">Países Nórdicos</span>
-                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-parchment border border-gray-300 text-slatecorp">México</span>
-                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-parchment border border-gray-300 text-slatecorp">Canadá</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===================================================================== -->
-            <!-- PARTE 2: DISEÑO DE GESTIÓN DE TALENTO HUMANO INTERNACIONAL (GTHI)     -->
-            <!-- ===================================================================== -->
-            <section id="parte2-gthi" class="space-y-8 print-break">
-                <div class="border-b-2 border-burgundy/20 pb-4">
-                    <span class="text-xs font-bold uppercase tracking-widest text-burgundy">Parte II • Arquitectura Estratégica de RR. HH.</span>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatecorp mt-1">Diseño de Gestión de Talento Humano Internacional (GTHI)</h2>
-                    <p class="text-sm text-slatecorp-muted mt-1">
-                        Propuesta integral adaptada a la operación multinacional (producción en Chile, Argentina y EE. UU. y comercialización en +130 países).
-                    </p>
-                </div>
-
-                <!-- Interactive Navigation Tabs for the 5 Pillars -->
-                <div class="pillar-tabs-nav bg-white p-2 rounded-2xl shadow-sm border border-slatecorp-light flex flex-wrap gap-2">
-                    <button onclick="activatePillar('pilar1')" id="btn-pilar1" class="pillar-tab-btn active flex-1 min-w-[160px] py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-burgundy text-white shadow-xs cursor-pointer">
-                        <i class="fa-solid fa-compass"></i>
-                        <span>1. Enfoque EPRG</span>
-                    </button>
-                    <button onclick="activatePillar('pilar2')" id="btn-pilar2" class="pillar-tab-btn flex-1 min-w-[160px] py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slatecorp-muted hover:bg-parchment cursor-pointer">
-                        <i class="fa-solid fa-plane-departure"></i>
-                        <span>2. Movilidad Global</span>
-                    </button>
-                    <button onclick="activatePillar('pilar3')" id="btn-pilar3" class="pillar-tab-btn flex-1 min-w-[160px] py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slatecorp-muted hover:bg-parchment cursor-pointer">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                        <span>3. Capacitación Intercultural</span>
-                    </button>
-                    <button onclick="activatePillar('pilar4')" id="btn-pilar4" class="pillar-tab-btn flex-1 min-w-[160px] py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slatecorp-muted hover:bg-parchment cursor-pointer">
-                        <i class="fa-solid fa-coins"></i>
-                        <span>4. Compensación</span>
-                    </button>
-                    <button onclick="activatePillar('pilar5')" id="btn-pilar5" class="pillar-tab-btn flex-1 min-w-[160px] py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slatecorp-muted hover:bg-parchment cursor-pointer">
-                        <i class="fa-solid fa-seedling"></i>
-                        <span>5. Desempeño & Cultura</span>
-                    </button>
-                </div>
-
-                <!-- PILAR 1: ENFOQUE DE GESTIÓN INTERNACIONAL -->
-                <div id="pilar1" class="tab-content active bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slatecorp-light space-y-6">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-4">
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-burgundy">Pilar 1 • Modelo EPRG de Perlmutter & Bartlett-Ghoshal</span>
-                            <h3 class="font-serif text-2xl font-bold text-slatecorp mt-1">Modelo Híbrido Geocéntrico-Transnacional</h3>
-                        </div>
-                        <span class="px-3.5 py-1.5 rounded-lg bg-champagne-soft border border-champagne text-slatecorp text-xs font-bold">
-                            Integración Global + Sensibilidad Local
-                        </span>
-                    </div>
-
-                    <p class="text-sm text-slatecorp-muted leading-relaxed">
-                        Dado que Viña Concha y Toro opera simultáneamente como <strong class="text-slatecorp">productor vitivinícola de origen</strong> y como <strong class="text-slatecorp">compañía global de consumo masivo y lujo</strong>, los enfoques puros presentan limitaciones críticas: un modelo <em>etnocéntrico puro</em> generaría rigidez comercial en mercados culturales tan disímiles como Reino Unido, China o Brasil, mientras que un enfoque <em>policéntrico puro</em> fragmentaría la identidad de marcas globales como <em>Casillero del Diablo</em>. Por ello, se diseña un <strong class="text-burgundy">Modelo Híbrido Geocéntrico-Transnacional</strong>:
-                    </p>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                        <div class="p-5 rounded-xl bg-parchment border border-burgundy/25 space-y-2">
-                            <div class="flex items-center gap-2 text-burgundy font-bold text-sm">
-                                <i class="fa-solid fa-globe"></i>
-                                <h4>Dimensión Geocéntrica (Gobernanza y Liderazgo Global)</h4>
-                            </div>
-                            <p class="text-xs text-slatecorp-muted leading-relaxed">
-                                Selección de directivos clave y Country Managers bajo criterios universales de competencia sin distinción de nacionalidad (PCN, HCN o TCN). Estándares corporativos unificados de calidad enológica, inocuidad y sustentabilidad B Corp.
-                            </p>
-                        </div>
-
-                        <div class="p-5 rounded-xl bg-parchment border border-champagne/50 space-y-2">
-                            <div class="flex items-center gap-2 text-champagne-dark font-bold text-sm">
-                                <i class="fa-solid fa-network-wired"></i>
-                                <h4>Dimensión Transnacional (Aprendizaje Bidireccional)</h4>
-                            </div>
-                            <p class="text-xs text-slatecorp-muted leading-relaxed">
-                                Transferencia multilateral de capacidades: Chile lidera innovación biotecnológica (CII), <em>Bonterra (EE. UU.)</em> transfiere mejores prácticas de viticultura orgánica/regenerativa y <em>VCT UK</em> aporta inteligencia de consumidor y ecodiseño de envases.
-                            </p>
-                        </div>
-
-                        <div class="p-5 rounded-xl bg-parchment border border-slatecorp/25 space-y-2">
-                            <div class="flex items-center gap-2 text-slatecorp font-bold text-sm">
-                                <i class="fa-solid fa-wine-bottle"></i>
-                                <h4>Anclaje Técnico de Terroir (Custodia de Origen)</h4>
-                            </div>
-                            <p class="text-xs text-slatecorp-muted leading-relaxed">
-                                En las etiquetas ícono de origen chileno (<em>Don Melchor</em>, <em>Carmín de Peumo</em>), la dirección técnica mantiene liderazgo desde la matriz (Maipo/Cachapoal) para resguardar la tipicidad enológica y consistencia histórica de cosecha.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PILAR 2: POLÍTICA DE RECLUTAMIENTO, SELECCIÓN Y MOVILIDAD GLOBAL -->
-                <div id="pilar2" class="tab-content bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slatecorp-light space-y-6">
-                    <div class="border-b border-gray-100 pb-4">
-                        <span class="text-xs font-bold uppercase tracking-wider text-burgundy">Pilar 2 • Adquisición de Talento y Global Mobility</span>
-                        <h3 class="font-serif text-2xl font-bold text-slatecorp mt-1">Reclutamiento Diferenciado y Movilidad Internacional</h3>
-                        <p class="text-sm text-slatecorp-muted mt-1">
-                            Criterios técnicos diferenciados entre perfiles enológicos/vitivinícolas (expatriación y rotación hemisférica) y perfiles comerciales/trade marketing en filiales extranjeras (contratación local HCN).
-                        </p>
-                    </div>
-
-                    <div class="overflow-x-auto rounded-xl border border-slatecorp-light">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slatecorp text-white text-xs uppercase tracking-wider">
-                                    <th class="py-3 px-4">Familia de Cargo</th>
-                                    <th class="py-3 px-4">Origen del Talento</th>
-                                    <th class="py-3 px-4">Modalidad de Asignación</th>
-                                    <th class="py-3 px-4">Criterios Clave de Selección</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-200 text-xs sm:text-sm">
-                                <tr class="hover:bg-burgundy-soft/30">
-                                    <td class="py-3.5 px-4 font-semibold text-burgundy">Talento Técnico-Enológico, Agrónomos e Investigadores CII</td>
-                                    <td class="py-3.5 px-4">PCN (Chilenos) / TCN (Especialistas Internacionales)</td>
-                                    <td class="py-3.5 px-4">
-                                        <strong>Asignaciones Internacionales de Corto/Mediano Plazo (3 meses en vendimia cruzada o 1–3 años)</strong> entre Chile, Argentina y California.
-                                    </td>
-                                    <td class="py-3.5 px-4 text-slatecorp-muted">
-                                        Dominio técnico de vinificación y viticultura de precisión, capacidad de transferencia de know-how en vendimia, rigor en protocolos de calidad y adaptabilidad intercultural.
-                                    </td>
-                                </tr>
-                                <tr class="hover:bg-champagne-soft/40">
-                                    <td class="py-3.5 px-4 font-semibold text-slatecorp">Talento Comercial, Key Account Managers (KAM) y Trade Marketing</td>
-                                    <td class="py-3.5 px-4">HCN (Nacionales del país anfitrión: UK, EE. UU., Brasil, China, Nordics, México)</td>
-                                    <td class="py-3.5 px-4">
-                                        <strong>Contratación Local Permanente</strong> complementada con programa de inmersión en origen (2–3 semanas en viñedos de Chile/Argentina).
-                                    </td>
-                                    <td class="py-3.5 px-4 text-slatecorp-muted">
-                                        Dominio profundo del canal retail (Off-Trade) y gastronomía (On-Trade), redes con compradores locales, comprensión de hábitos del consumidor y gestión de trade marketing.
-                                    </td>
-                                </tr>
-                                <tr class="hover:bg-gray-50">
-                                    <td class="py-3.5 px-4 font-semibold text-slatecorp">Especialistas en Comercio Exterior, Aduanas y Supply Chain</td>
-                                    <td class="py-3.5 px-4">PCN en puertos de embarque + HCN en mercados destino</td>
-                                    <td class="py-3.5 px-4">
-                                        <strong>Contratación Local Coordinada</strong> bajo células globales de planificación S&OP (Sales & Operations Planning).
-                                    </td>
-                                    <td class="py-3.5 px-4 text-slatecorp-muted">
-                                        Dominio de Incoterms, reglas de origen en TLCs, logística marítima con control térmico y normativas fitosanitarias/aduaneras internacionales.
-                                    </td>
-                                </tr>
-                                <tr class="hover:bg-gray-50">
-                                    <td class="py-3.5 px-4 font-semibold text-slatecorp">Country Managers / Directores Regionales de Filial</td>
-                                    <td class="py-3.5 px-4">Geocéntrico (PCN, HCN o TCN)</td>
-                                    <td class="py-3.5 px-4">
-                                        <strong>Expatriación Estratégica (3–5 años)</strong> o promoción ejecutiva global.
-                                    </td>
-                                    <td class="py-3.5 px-4 text-slatecorp-muted">
-                                        Inteligencia cultural (CQ), liderazgo de equipos multiculturales, ejecución de estrategia de premiumización y gobernanza B Corp.
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- PILAR 3: PLAN DE CAPACITACIÓN Y DESARROLLO INTERCULTURAL -->
-                <div id="pilar3" class="tab-content bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slatecorp-light space-y-6">
-                    <div class="border-b border-gray-100 pb-4">
-                        <span class="text-xs font-bold uppercase tracking-wider text-burgundy">Pilar 3 • Academia Corporativa Global</span>
-                        <h3 class="font-serif text-2xl font-bold text-slatecorp mt-1">Plan de Capacitación y Desarrollo Intercultural (4 Ejes)</h3>
-                        <p class="text-sm text-slatecorp-muted mt-1">
-                            Programa integral estructurado bajo la <em>Academia del Vino y Comercio Global Concha y Toro</em> para cerrar brechas técnicas, normativas y culturales.
-                        </p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <!-- Eje A -->
-                        <div class="p-5 rounded-xl border border-slatecorp-light bg-parchment space-y-2.5">
-                            <div class="flex items-center justify-between">
-                                <span class="px-2.5 py-1 rounded bg-burgundy text-white text-xs font-bold">Eje (a) • Competencia Lingüística</span>
-                                <i class="fa-solid fa-language text-burgundy text-lg"></i>
-                            </div>
-                            <h4 class="font-bold text-slatecorp text-base">Idiomas Corporativos y Comunicación Intercultural</h4>
-                            <ul class="text-xs text-slatecorp-muted space-y-1.5 list-disc list-inside leading-relaxed">
-                                <li><strong>Inglés Corporativo y Técnico-Enológico:</strong> Lengua franca obligatoria para jefaturas, exportación y enología (certificación B2/C1).</li>
-                                <li><strong>Portugués y Mandarín Comercial:</strong> Programas especializados para equipos que gestionan operaciones en VCT Brasil y oficinas de Asia-Pacífico (Shanghái, Singapur).</li>
-                                <li><strong>Comunicación Transfronteriza:</strong> Talleres de gestión de reuniones multiculturales y colaboración asincrónica entre husos horarios.</li>
-                            </ul>
-                        </div>
-
-                        <!-- Eje B -->
-                        <div class="p-5 rounded-xl border border-slatecorp-light bg-parchment space-y-2.5">
-                            <div class="flex items-center justify-between">
-                                <span class="px-2.5 py-1 rounded bg-slatecorp text-champagne text-xs font-bold">Eje (b) • Comercio Exterior y Aduanas</span>
-                                <i class="fa-solid fa-file-contract text-slatecorp text-lg"></i>
-                            </div>
-                            <h4 class="font-bold text-slatecorp text-base">Normativas Aduaneras, Incoterms y Etiquetado</h4>
-                            <ul class="text-xs text-slatecorp-muted space-y-1.5 list-disc list-inside leading-relaxed">
-                                <li><strong>Regulación Aduanera e Incoterms:</strong> Actualización continua en reglas de origen, certificados fitosanitarios y despacho aduanero en +130 destinos.</li>
-                                <li><strong>Etiquetado Sanitario y Certificaciones Internacionales:</strong> Cumplimiento normativo ante TTB (EE. UU.), etiquetado nutricional electrónico (e-label) de la Unión Europea, NOM-142 (México) y estándares de monopolios nórdicos.</li>
-                            </ul>
-                        </div>
-
-                        <!-- Eje C -->
-                        <div class="p-5 rounded-xl border border-slatecorp-light bg-parchment space-y-2.5">
-                            <div class="flex items-center justify-between">
-                                <span class="px-2.5 py-1 rounded bg-champagne text-slatecorp text-xs font-bold">Eje (c) • Academia del Vino / WSET</span>
-                                <i class="fa-solid fa-wine-glass text-champagne-dark text-lg"></i>
-                            </div>
-                            <h4 class="font-bold text-slatecorp text-base">Certificación WSET y Dominio Técnico del Portafolio</h4>
-                            <ul class="text-xs text-slatecorp-muted space-y-1.5 list-disc list-inside leading-relaxed">
-                                <li><strong>Becas de Certificación WSET (Niveles 2 y 3):</strong> Formación avalada internacionalmente para equipos comerciales, marketing y embajadores de marca en todas las filiales.</li>
-                                <li><strong>Storytelling de Terroir y Cata Técnica:</strong> Dominio sensorial de las líneas ícono y súper premium para defender el valor de marca frente a compradores globales.</li>
-                            </ul>
-                        </div>
-
-                        <!-- Eje D -->
-                        <div class="p-5 rounded-xl border border-slatecorp-light bg-parchment space-y-2.5">
-                            <div class="flex items-center justify-between">
-                                <span class="px-2.5 py-1 rounded bg-burgundy-light text-white text-xs font-bold">Eje (d) • Protocolo y Negociación</span>
-                                <i class="fa-solid fa-handshake text-burgundy text-lg"></i>
-                            </div>
-                            <h4 class="font-bold text-slatecorp text-base">Protocolo y Negociación Internacional</h4>
-                            <ul class="text-xs text-slatecorp-muted space-y-1.5 list-disc list-inside leading-relaxed">
-                                <li><strong>Estilos de Negociación por Región:</strong> Adaptación entre la negociación relacional de largo plazo en Asia (<em>Guanxi</em> en China, protocolo en Japón) y la negociación analítica directa en Reino Unido, EE. UU. y países nórdicos.</li>
-                                <li><strong>Preparación Pre-Partida (Pre-Departure Training):</strong> Entrenamiento cultural intensivo para expatriados y sus familias antes de asumir asignaciones internacionales.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PILAR 4: COMPENSACIÓN, BENEFICIOS Y RETENCIÓN INTERNACIONAL -->
-                <div id="pilar4" class="tab-content bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slatecorp-light space-y-6">
-                    <div class="border-b border-gray-100 pb-4">
-                        <span class="text-xs font-bold uppercase tracking-wider text-burgundy">Pilar 4 • Total Rewards & Expatriate Packages</span>
-                        <h3 class="font-serif text-2xl font-bold text-slatecorp mt-1">Compensación, KPIs de Exportación y Paquetes Balance Sheet</h3>
-                        <p class="text-sm text-slatecorp-muted mt-1">
-                            Arquitectura retributiva diseñada para asegurar competitividad externa local, incentivar el desempeño exportador y proteger el nivel de vida de expatriados.
-                        </p>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                        <div class="p-5 rounded-xl bg-burgundy-soft border border-burgundy/20 space-y-2">
-                            <h4 class="font-serif font-bold text-burgundy text-lg">1. Equidad Interna vs. Competitividad Local</h4>
-                            <p class="text-xs text-slatecorp-muted leading-relaxed">
-                                Arquitectura global de valoración de cargos calibrada mediante encuestas salariales internacionales (<strong>Mercer / Korn Ferry</strong>) por país anfitrión. Posicionamiento salarial en el percentil 50–75 del sector consumo masivo/bebidas en plazas altamente competitivas (Londres, California, Tokio, Estocolmo) para retener talento comercial clave.
-                            </p>
-                        </div>
-
-                        <div class="p-5 rounded-xl bg-champagne-soft border border-champagne/50 space-y-2">
-                            <h4 class="font-serif font-bold text-slatecorp text-lg">2. Remuneración Variable por KPIs de Exportación</h4>
-                            <p class="text-xs text-slatecorp-muted leading-relaxed">
-                                Bonos anuales de desempeño comercial vinculados directamente a métricas operativas de exportación: <strong>volumen embarcado en cajas de 9 litros</strong>, cumplimiento del <strong>mix de valor / premiumización</strong> (% de participación de etiquetas Súper Premium e Ícono), margen bruto comercial y rotación efectiva en punto de venta (<em>depletions</em>).
-                            </p>
-                        </div>
-
-                        <div class="p-5 rounded-xl bg-parchment border border-slatecorp/20 space-y-2">
-                            <h4 class="font-serif font-bold text-slatecorp text-lg">3. Paquetes de Expatriación (Enfoque Balance Sheet)</h4>
-                            <p class="text-xs text-slatecorp-muted leading-relaxed">
-                                Aplicación del <strong>Enfoque de Hoja de Balance (Balance Sheet Approach)</strong> para asignados internacionales: preserva el poder adquisitivo equivalente al país de origen mediante <strong>COLA</strong> (diferencial por costo de vida), subsidio de vivienda, colegiatura internacional para hijos, gastos de reubicación, seguro médico internacional integral, ecualización tributaria y cláusula de repatriación garantizada.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PILAR 5: GESTIÓN DEL DESEMPEÑO Y CULTURA ORGANIZACIONAL GLOBAL -->
-                <div id="pilar5" class="tab-content bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slatecorp-light space-y-6">
-                    <div class="border-b border-gray-100 pb-4">
-                        <span class="text-xs font-bold uppercase tracking-wider text-burgundy">Pilar 5 • Performance Management & ESG Culture</span>
-                        <h3 class="font-serif text-2xl font-bold text-slatecorp mt-1">Gestión del Desempeño 360° y Cultura Global Empresa B</h3>
-                        <p class="text-sm text-slatecorp-muted mt-1">
-                            Evaluación integral por objetivos (OKRs) alineada con la certificación Empresa B (B Corp), liderazgo multicultural y comunicación transversal.
-                        </p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="space-y-4">
-                            <div class="p-5 rounded-xl bg-parchment border-l-4 border-burgundy">
-                                <h4 class="font-bold text-slatecorp text-base flex items-center gap-2">
-                                    <i class="fa-solid fa-bullseye text-burgundy"></i> Evaluación 360° y OKRs Calibrados Transnacionalmente
-                                </h4>
-                                <p class="text-xs text-slatecorp-muted mt-2 leading-relaxed">
-                                    Sistema híbrido de evaluación que combina <strong>OKRs trimestrales</strong> (70% cumplimiento de metas operativas, enológicas y de exportación) con <strong>Feedback 360°</strong> (30% competencias de liderazgo multicultural, colaboración entre sedes e innovación). Incluye comités globales de calibración para neutralizar sesgos culturales en la evaluación del desempeño entre filiales de América, Europa y Asia.
-                                </p>
-                            </div>
-
-                            <div class="p-5 rounded-xl bg-parchment border-l-4 border-champagne">
-                                <h4 class="font-bold text-slatecorp text-base flex items-center gap-2">
-                                    <i class="fa-solid fa-tower-broadcast text-champagne-dark"></i> Comunicación Interna Transversal entre Sedes
-                                </h4>
-                                <p class="text-xs text-slatecorp-muted mt-2 leading-relaxed">
-                                    Ecosistema digital bilingüe (Español/Inglés) que conecta en tiempo real a colaboradores de viñedos, bodegas y oficinas comerciales globales mediante <em>Town Halls</em> trimestrales con horarios rotativos, boletines de hitos de vendimia y comunidades internas de práctica enológica y comercial.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="p-6 rounded-2xl bg-gradient-to-br from-slatecorp to-burgundy-dark text-white space-y-4">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne/20 border border-champagne text-champagne text-xs font-bold">
-                                <i class="fa-solid fa-certificate"></i> Eje Cultural Transversal: Empresa B (B Corp)
-                            </div>
-                            <h4 class="font-serif text-xl font-bold text-white">Sustentabilidad Integrada en la Gestión del Talento</h4>
-                            <p class="text-xs text-gray-200 leading-relaxed">
-                                Como compañía vitivinícola global certificada como <strong>Empresa B (B Corp)</strong>, Viña Concha y Toro incorpora indicadores socioambientales vinculantes en los tableros de desempeño de sus líderes y equipos:
-                            </p>
-                            <ul class="text-xs text-gray-200 space-y-2">
-                                <li class="flex items-start gap-2">
-                                    <i class="fa-solid fa-check text-champagne mt-0.5"></i>
-                                    <span><strong>Huella de Carbono e Hídrica:</strong> Metas explícitas de reducción de emisiones en logística marítima, ecodiseño de botellas livianas y eficiencia hídrica en viñedos de Chile, Argentina y California.</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <i class="fa-solid fa-check text-champagne mt-0.5"></i>
-                                    <span><strong>Liderazgo Multicultural e Inclusión:</strong> Programas globales de equidad de género en cargos directivos y enológicos, junto con seguridad y bienestar integral para trabajadores permanentes y temporeros de vendimia.</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <i class="fa-solid fa-check text-champagne mt-0.5"></i>
-                                    <span><strong>Consumo Responsable:</strong> Capacitación obligatoria en estándares éticos de marketing y promoción de consumo responsable en los +130 mercados donde opera.</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===================================================================== -->
-            <!-- SECCIÓN FINAL: MATRIZ COMPARATIVA DE POLÍTICAS DE RR. HH. ENTRE SEDES -->
-            <!-- ===================================================================== -->
-            <section id="matriz-comparativa" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slatecorp-light space-y-6 print-break">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-200 pb-4">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-burgundy">Sección Final • Síntesis Comparativa</span>
-                        <h3 class="font-serif text-2xl font-bold text-slatecorp mt-1">Matriz Comparativa de Políticas de RR. HH. entre Sedes</h3>
-                        <p class="text-xs sm:text-sm text-slatecorp-muted mt-1">
-                            Contraste operativo entre Sede Matriz & Producción Chile (PCN), Filiales Productivas Argentina y EE. UU. (HCN/TCN), y Oficinas Comerciales Globales (HCN).
-                        </p>
-                    </div>
-                    <!-- Interactive Search / Filter by Dimension -->
-                    <div class="no-print flex flex-wrap items-center gap-2">
-                        <div class="relative">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                            <input type="text" id="matrixSearch" onkeyup="filterMatrixTable()" placeholder="Filtrar por dimensión o sede..." class="pl-8 pr-3 py-2 text-xs border border-gray-300 rounded-lg bg-parchment focus:outline-none focus:border-burgundy">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="overflow-x-auto rounded-xl border border-slatecorp-light">
-                    <table id="matrixTable" class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-burgundy text-white text-xs uppercase tracking-wider">
-                                <th class="py-3.5 px-4 w-48">Dimensión de GTHI</th>
-                                <th class="py-3.5 px-4">Sede Matriz & Producción Chile (PCN)</th>
-                                <th class="py-3.5 px-4">Filiales Productivas Argentina y EE. UU. (HCN / TCN)</th>
-                                <th class="py-3.5 px-4">Oficinas Comerciales Europa, Asia y América (HCN)</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-200 text-xs leading-relaxed">
-                            <tr class="hover:bg-parchment">
-                                <td class="py-3.5 px-4 font-bold text-slatecorp bg-gray-50/70">Enfoque Estratégico (EPRG)</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">Gobernanza corporativa central, I+D+i (CII) y custodia técnica de marcas ícono desde el origen (Maipo/Maule).</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">Enfoque Transnacional: integración a estándares globales de calidad CyT con autonomía vitivinícola local (Trivento en Mendoza y Bonterra en California).</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">Enfoque Geocéntrico-Transnacional: alineación con la estrategia global de premiumización y alta adaptación comercial al canal retail/on-trade local.</td>
-                            </tr>
-                            <tr class="hover:bg-parchment">
-                                <td class="py-3.5 px-4 font-bold text-slatecorp bg-gray-50/70">Reclutamiento y Movilidad Global</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">Contratación de PCN corporativos/enólogos y dotación estacional masiva en vendimia (Feb–Abr); emisión de expatriados técnicos.</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">Especialistas locales (HCN) en viticultura orgánica y Malbec + rotación estacional cruzada de enólogos PCN/TCN en vendimias sur (Feb–Abr) y norte (Ago–Oct).</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">90%+ contratación local (HCN) para KAMs, trade marketing y logística aduanera; expatriados puntuales en Gerencia General o Brand Ambassadors.</td>
-                            </tr>
-                            <tr class="hover:bg-parchment">
-                                <td class="py-3.5 px-4 font-bold text-slatecorp bg-gray-50/70">Capacitación y Desarrollo Intercultural</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">Inglés corporativo, gestión aduanera e Incoterms, biotecnología vitícola y preparación intercultural pre-partida.</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">Protocolos globales de inocuidad y calidad, inglés técnico exportador, normativa TTB (EE. UU.) y agricultura regenerativa.</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">Certificación internacional WSET (Niveles 2–3), inmersión en viñedos de origen, regulaciones sanitarias locales (UE, Asia, NOM) y negociación intercultural.</td>
-                            </tr>
-                            <tr class="hover:bg-parchment">
-                                <td class="py-3.5 px-4 font-bold text-slatecorp bg-gray-50/70">Compensación y Retención</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">Bandas salariales matriz calibradas con Mercer/Korn Ferry; bonos anuales ligados a volumen exportado y cumplimiento de estándares B Corp.</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">Competitividad local por origen (ej. bandas en USD/401k en California; revisiones periódicas en Mendoza) + paquetes <em>Balance Sheet</em> para asignados internacionales.</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">Sueldo base competitivo según mercado local (percentil 50–75) + remuneración variable ligada a cajas de 9L, mix de premiumización y rotación en punto de venta.</td>
-                            </tr>
-                            <tr class="hover:bg-parchment">
-                                <td class="py-3.5 px-4 font-bold text-slatecorp bg-gray-50/70">Desempeño y Cultura B Corp</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">OKRs corporativos, gestión hídrica en valles centrales, seguridad cero accidentes en vendimia y comunicación interna bilingüe global.</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">Evaluación 360° calibrada, certificación B Corp / Climate Neutral y transferencia bidireccional de prácticas de sustentabilidad agrícola.</td>
-                                <td class="py-3.5 px-4 text-slatecorp-muted">OKRs comerciales y de ecodiseño (botellas livianas en UK/Nordics), liderazgo multicultural y programas de consumo responsable.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- Academic Conclusion Footer -->
-            <footer class="bg-slatecorp text-white rounded-2xl p-6 sm:p-8 border-t-4 border-champagne shadow-md">
-                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                    <div class="space-y-2 max-w-3xl">
-                        <span class="text-xs font-bold uppercase tracking-widest text-champagne">Síntesis Ejecutiva del Proyecto</span>
-                        <h4 class="font-serif text-xl font-bold text-white">Integración entre Excelencia Enológica en Origen y Capacidad Organizacional Global</h4>
-                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                            La proyección internacional de Viña Concha y Toro S.A. en más de 130 países demuestra que el liderazgo vitivinícola sostenible requiere una arquitectura de <strong>Gestión de Talento Humano Internacional híbrida</strong>: capaz de resguardar el saber técnico-enológico desde sus orígenes en Chile, Argentina y California mientras empodera equipos comerciales locales altamente adaptados a las normativas aduaneras, canales de distribución y códigos culturales de cada mercado destino.
-                        </p>
-                    </div>
-                    <div class="no-print shrink-0">
-                        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-4 py-2.5 rounded-xl bg-burgundy hover:bg-burgundy-light text-white text-xs font-semibold border border-champagne/40 flex items-center gap-2 transition cursor-pointer">
-                            <i class="fa-solid fa-arrow-up"></i>
-                            <span>Volver al inicio</span>
-                        </button>
-                    </div>
-                </div>
-            </footer>
+        <div class="data-card">
+          <h3>Composición de la Plantilla Laboral</h3>
+          <ul>
+            <li><strong>Plantilla Permanente (~3,500+ empleados):</strong> Agrónomos, enólogos, operarios de bodega, personal de supply chain y fuerza comercial en filiales.</li>
+            <li><strong>Plantilla Temporal:</strong> Incorporación masiva de trabajadores agrícolas durante la cosecha (febrero a mayo en hemisferio sur), exigiendo reclutamiento rápido e inducción en seguridad.</li>
+          </ul>
         </div>
-    </main>
+      </div>
 
-    <!-- Interactive Scripts -->
-    <script>
-        // Mobile Sidebar Toggle Logic
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const closeSidebarBtn = document.getElementById('close-sidebar-btn');
-        const sidebar = document.getElementById('sidebar');
-        const mobileOverlay = document.getElementById('mobile-overlay');
+      <div class="org-box">
+        <h3 style="text-align:center; font-size:0.98rem; margin-bottom:0.7rem;">Organigrama Ejecutivo (Casa Matriz Chile)</h3>
+        <div class="org-top">
+          <div class="org-node"><strong>Junta de Accionistas y Directorio</strong> · Presidente: Rafael Guilisasti</div>
+          <div class="org-node ceo"><strong>Gerencia General (CEO): Eduardo Guilisasti</strong></div>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap; justify-content:center;">
+            <div class="org-node"><small>Oficina de Cumplimiento (Ética y Normativa)</small></div>
+            <div class="org-node"><small>Auditoría General Corporativa</small></div>
+            <div class="org-node"><small>Gerencia de Sustentabilidad</small></div>
+          </div>
+        </div>
+        <div class="org-grid">
+          <div class="org-node hr"><strong>Gestión de Personas (RR.HH.)</strong><br><small>Pegly Holod</small></div>
+          <div class="org-node"><strong>Gerencia Agrícola</strong><br><small>Max Larraín</small></div>
+          <div class="org-node"><strong>Dirección Técnica de Enología</strong><br><small>Marcelo Papa</small></div>
+          <div class="org-node"><strong>Supply Chain y Producción</strong><br><small>Laura Schilman</small></div>
+          <div class="org-node"><strong>Marketing Marcas Globales</strong><br><small>Cristóbal Goycoolea</small></div>
+          <div class="org-node"><strong>Vinos Finos e Imagen</strong><br><small>Isabel Guilisasti</small></div>
+          <div class="org-node"><strong>Comercial LATAM</strong><br><small>Niclas Blomström</small></div>
+          <div class="org-node"><strong>Exportaciones LATAM y Canadá</strong><br><small>José Manuel Infante</small></div>
+          <div class="org-node"><strong>Comercial Región Asia</strong><br><small>José González</small></div>
+        </div>
+      </div>
+    </section>
 
-        function openSidebar() {
-            sidebar.classList.remove('-translate-x-full');
-            mobileOverlay.classList.remove('hidden');
-        }
+    <!-- BLOQUE 2 (AZUL COBALTO - CLAUDIA) -->
+    <section class="topic-block" data-block="b2">
+      <div class="block-header">
+        <div class="block-num b2-bg">02</div>
+        <h2>Enfoque de Gestión Internacional (EPRG) y Adaptación Cultural</h2>
+      </div>
 
-        function closeSidebar() {
-            sidebar.classList.add('-translate-x-full');
-            mobileOverlay.classList.add('hidden');
-        }
+      <div class="ps-strip">
+        <div class="ps-box p">
+          <strong class="lbl-p">Problema Cultural</strong>
+          Tratar al personal mexicano con el estilo formal, directo y rígido de la casa matriz chilena provoca fricción interna, desconexión con el liderazgo y alta rotación en ventas.
+        </div>
+        <div class="ps-box s">
+          <strong class="lbl-s">Solución de Talento</strong>
+          Aplicar un <strong>Enfoque Transnacional</strong>: estándar geocéntrico (expatriados chilenos) en enología, pero gestión policéntrica (contratación y liderazgo local) en México.
+        </div>
+      </div>
 
-        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openSidebar);
-        if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
-        if (mobileOverlay) mobileOverlay.addEventListener('click', closeSidebar);
+      <div class="memory-strip">
+        <div class="mem-item mem-b2">
+          <div class="mem-val">Modelo Transnacional</div>
+          <div class="mem-lbl">Híbrido: Geocéntrico en enología + Policéntrico en filiales comerciales</div>
+        </div>
+        <div class="mem-item mem-b2">
+          <div class="mem-val">PCNs (Expatriados)</div>
+          <div class="mem-lbl">Enólogos y agrónomos chilenos enviados para estandarizar calidad</div>
+        </div>
+        <div class="mem-item mem-b2">
+          <div class="mem-val">HCNs (Talento Local)</div>
+          <div class="mem-lbl">Personal mexicano en ventas, aduanas y administración</div>
+        </div>
+      </div>
 
-        // Close mobile sidebar when clicking any navigation link
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                if (window.innerWidth < 1024) {
-                    closeSidebar();
-                }
-            });
+      <div class="grid-2">
+        <div class="data-card">
+          <h3>1. Estándar Geocéntrico (Áreas Técnicas y Enología)</h3>
+          <ul>
+            <li><strong>Criterio de Selección:</strong> Se prioriza la capacidad técnica global para garantizar que el perfil sensorial del vino sea consistente en Chile, Argentina y EE. UU.</li>
+            <li><strong>Movilidad Internacional:</strong> Asignaciones temporales (1 a 3 años) de enólogos y especialistas de calidad desde Chile hacia bodegas filiales.</li>
+            <li><strong>Inducción Intercultural:</strong> Preparación previa al traslado para evitar choque cultural del colaborador y su familia.</li>
+          </ul>
+        </div>
+
+        <div class="data-card">
+          <h3>2. Enfoque Policéntrico (Filiales Comerciales como México)</h3>
+          <ul>
+            <li><strong>Contratación Local:</strong> Ejecutivos comerciales, trade marketing y logística aduanera son contratados en México por su dominio del canal autoservicio, HORECA y regulación sanitaria.</li>
+            <li><strong>Autonomía Operativa:</strong> Gestión de Personas adapta beneficios, comunicación y estilos de supervisión a la idiosincrasia local.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-title b2-accent">Diferencias Culturales en la Gestión Diaria (Chile vs. México)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="th-b2">Variable Cultural</th>
+              <th class="th-b2">Entorno Laboral en Chile</th>
+              <th class="th-b2">Entorno Laboral en México</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Estilo de Comunicación</strong></td>
+              <td>Directa, formal y respaldada en procedimientos escritos y actas.</td>
+              <td>Relacional y diplomática; se cuida la forma interpersonal al dar retroalimentación.</td>
+            </tr>
+            <tr>
+              <td><strong>Manejo de Horarios</strong></td>
+              <td>Jornada continua estricta con cumplimiento puntual de entrada y salida.</td>
+              <td>Flexibilidad operativa ante traslados urbanos y cierres comerciales, basada en confianza con el líder.</td>
+            </tr>
+            <tr>
+              <td><strong>Factores de Motivación</strong></td>
+              <td>Estabilidad contractual, seguros complementarios, becas y claridad en metas individuales.</td>
+              <td>Sentido de pertenencia grupal, reconocimiento público, cercanía del jefe inmediato y convivencia en fechas tradicionales.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BLOQUE 3 (AZUL CERCETA - MIREYA) -->
+    <section class="topic-block" data-block="b3">
+      <div class="block-header">
+        <div class="block-num b3-bg">03</div>
+        <h2>Marco Laboral Comparado: Jornadas, Horas Extra y Festivos (Chile vs. México)</h2>
+      </div>
+
+      <div class="ps-strip">
+        <div class="ps-box p">
+          <strong class="lbl-p">Problema Legal y de Turnos</strong>
+          Programar nóminas, horas extra y descansos en México con parámetros de Chile genera demandas laborales (por horas triples), ausentismo en fechas tradicionales y promotores detenidos en Ley Seca.
+        </div>
+        <div class="ps-box s">
+          <strong class="lbl-s">Solución Normativa</strong>
+          Separar el calendario y la nómina por país: 48 h y horas extra al 200%/300% bajo LFT en México, flexibilidad en fechas tradicionales y reasignación de promotores en fines de semana electorales.
+        </div>
+      </div>
+
+      <div class="memory-strip">
+        <div class="mem-item mem-b3">
+          <div class="mem-val">42 hrs vs. 48 hrs</div>
+          <div class="mem-lbl">Jornada semanal: Chile (L-V) frente a México (L-S, LFT)</div>
+        </div>
+        <div class="mem-item mem-b3">
+          <div class="mem-val">150% vs. 200%/300%</div>
+          <div class="mem-lbl">Pago de horas extra: recargo único en Chile vs. dobles/triples en México</div>
+        </div>
+        <div class="mem-item mem-b3">
+          <div class="mem-val">2 días vs. 2 semanas</div>
+          <div class="mem-lbl">Impacto de Semana Santa en feriados oficiales vs. dinámica social</div>
+        </div>
+        <div class="mem-item mem-b3">
+          <div class="mem-val">Ley Seca</div>
+          <div class="mem-lbl">Derogada en Chile vs. obligatoria en elecciones en México</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="th-b3">Aspecto Legal / Calendario</th>
+              <th class="th-b3">Legislación y Práctica en Chile</th>
+              <th class="th-b3">Legislación y Práctica en México (LFT)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Jornada Laboral Semanal</strong></td>
+              <td><strong>42 horas semanales</strong> distribuidas de lunes a viernes (proceso legal de reducción gradual).</td>
+              <td><strong>48 horas semanales</strong> (esquema ordinario de lunes a sábado conforme a la Ley Federal del Trabajo).</td>
+            </tr>
+            <tr>
+              <td><strong>Pago de Horas Extra</strong></td>
+              <td>Recargo legal del <strong>150%</strong> (50% adicional sobre el valor de la hora ordinaria).</td>
+              <td>Primeras 9 horas semanales al <strong>200%</strong> (dobles); a partir de la décima hora al <strong>300%</strong> (triples).</td>
+            </tr>
+            <tr>
+              <td><strong>Días Festivos Oficiales</strong></td>
+              <td>
+                • 1 de enero (Año Nuevo)<br>
+                • 1 de mayo (Día del Trabajo)<br>
+                • <strong>18 de septiembre</strong> (Independencia Nacional)<br>
+                • <strong>19 de septiembre</strong> (Glorias del Ejército)<br>
+                • 25 de diciembre (Navidad)
+              </td>
+              <td>
+                • 1 de enero (Año Nuevo)<br>
+                • Primer lunes de febrero (Día de la Constitución)<br>
+                • Tercer lunes de marzo (Natalicio de Benito Juárez)<br>
+                • 1 de mayo (Día del Trabajo)<br>
+                • <strong>16 de septiembre</strong> (Independencia)<br>
+                • Tercer lunes de noviembre (Conmemoración 20 de nov.)<br>
+                • 25 de diciembre (Navidad)<br>
+                • <strong>1 de octubre</strong> cada 6 años (transmisión del Poder Ejecutivo Federal) y días electorales oficiales.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Semana Santa y Fechas Tradicionales</strong></td>
+              <td>
+                • <strong>Semana Santa: 2 días</strong> feriados oficiales (Viernes y Sábado Santo).<br>
+                • <strong>4 de septiembre:</strong> Día Nacional del Vino.
+              </td>
+              <td>
+                • <strong>Semana Santa:</strong> Periodo cultural/escolar de hasta <strong>2 semanas</strong>.<br>
+                • <strong>Fechas tradicionales no oficiales:</strong> 5 de mayo, <strong>10 de mayo</strong>, <strong>2 de noviembre</strong> y <strong>12 de diciembre</strong> (laborables por ley, pero con alta demanda de permisos o medias jornadas).
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Ley Seca</strong></td>
+              <td><strong>No existe</strong> (fue derogada); operación comercial continua en jornadas electorales.</td>
+              <td><strong>Obligatoria</strong> sábado y domingo de elecciones; obliga a RR.HH. a reasignar turnos de promotores y entregas.</td>
+            </tr>
+            <tr>
+              <td><strong>Temporadas Pico</strong></td>
+              <td><strong>Febrero a mayo</strong> (vendimia), <strong>septiembre</strong> (Fiestas Patrias) y <strong>diciembre</strong>.</td>
+              <td><strong>Noviembre y diciembre</strong> (Buen Fin, posadas y Navidad), 10 de mayo y septiembre.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BLOQUE 4 (AZUL ÍNDIGO - ALONDRA) -->
+    <section class="topic-block" data-block="b4">
+      <div class="block-header">
+        <div class="block-num b4-bg">04</div>
+        <h2>Capacitación Corporativa (Chile vs. México) y Formación Aduanera</h2>
+      </div>
+
+      <div class="ps-strip">
+        <div class="ps-box p">
+          <strong class="lbl-p">Problema de Competencias y Cumplimiento</strong>
+          Sin formación técnica aduanera local, los embarques quedan retenidos en aduana (por marbetes SAT, NOM-142 o grados de alcohol); además, México exige registro legal de capacitación (DC-3) ante la STPS.
+        </div>
+        <div class="ps-box s">
+          <strong class="lbl-s">Solución Formativa</strong>
+          Plan corporativo de <strong>233,948 horas (2025)</strong> en IA, Power BI y liderazgo 360°, complementado en México con cumplimiento del <strong>Art. 153-A LFT</strong> y certificación aduanera por mercado destino.
+        </div>
+      </div>
+
+      <div class="memory-strip">
+        <div class="mem-item mem-b4">
+          <div class="mem-val">233,948 hrs</div>
+          <div class="mem-lbl">Horas totales de capacitación impartidas (Informe Integrado 2025)</div>
+        </div>
+        <div class="mem-item mem-b4">
+          <div class="mem-val">2,430</div>
+          <div class="mem-lbl">Trabajadores capacitados a nivel corporativo</div>
+        </div>
+        <div class="mem-item mem-b4">
+          <div class="mem-val">77%</div>
+          <div class="mem-lbl">Cobertura corporativa de capacitación</div>
+        </div>
+        <div class="mem-item mem-b4">
+          <div class="mem-val">Art. 153-A LFT</div>
+          <div class="mem-lbl">Obligación legal de capacitación y constancias DC-3 en México</div>
+        </div>
+      </div>
+
+      <h3 class="sub-title b4-accent">Comparativa de Capacitación: Viña Concha y Toro vs. México</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="th-b4">Aspecto</th>
+              <th class="th-b4">Concha y Toro (Estándar Corporativo Chile)</th>
+              <th class="th-b4">Marco y Práctica General en México</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Inducción</strong></td>
+              <td>Ética, cumplimiento normativo, seguridad y conocimientos base del negocio vitivinícola.</td>
+              <td>Obligación legal (<strong>Art. 153-A LFT</strong>); cubre políticas internas, funciones del puesto y seguridad.</td>
+            </tr>
+            <tr>
+              <td><strong>Formación Técnica</strong></td>
+              <td>Especialización en viticultura, enología, operaciones industriales y calidad.</td>
+              <td>Capacitación operativa, logística, ventas consultivas y normativa sanitaria local.</td>
+            </tr>
+            <tr>
+              <td><strong>Capacitación Digital</strong></td>
+              <td>Programas corporativos en <strong>Inteligencia Artificial, Power BI, Python, SQL</strong> y plataformas digitales.</td>
+              <td>Herramientas comerciales, análisis de punto de venta y software según recursos de la filial.</td>
+            </tr>
+            <tr>
+              <td><strong>Liderazgo y Becas</strong></td>
+              <td>Certificaciones, <strong>evaluaciones 360°</strong>, coaching ejecutivo, becas de estudio y rutas en plataformas educativas.</td>
+              <td>Cursos de supervisión y gestión de equipos; becas sujetas a prestaciones superiores de cada centro.</td>
+            </tr>
+            <tr>
+              <td><strong>Seguimiento</strong></td>
+              <td>Publicación de indicadores de horas (233,948) y cobertura (77%) en Informe de Impactos 2025.</td>
+              <td>Resguardo documental legal y emisión de constancias <strong>DC-3</strong> ante la STPS.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title b4-accent">Competencias Aduaneras y Documentales por Mercado de Exportación</h3>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.65rem;">
+        <strong>Base documental obligatoria en todo embarque:</strong> Factura comercial, Packing List, Certificado de Origen, Documento de Transporte (Bill of Lading, Air Waybill o Carta Porte) y Boletín de Análisis Enológico (agregando <strong>Certificado de Graduación Alcohólica</strong> si supera los <strong>14° de alcohol</strong>). Selecciona el destino para ver requisitos específicos:
+      </p>
+
+      <div class="customs-tabs">
+        <button class="c-tab active" data-market="mx">México</button>
+        <button class="c-tab" data-market="cl">Chile (Salida)</button>
+        <button class="c-tab" data-market="us">EE. UU. y Canadá</button>
+        <button class="c-tab" data-market="eu">Reino Unido y Nórdicos</button>
+        <button class="c-tab" data-market="asia">Asia y Sudamérica</button>
+      </div>
+
+      <div class="customs-panel" id="customs-content">
+        <strong>México (TLC Chile–México, Alianza del Pacífico, Ley Aduanera, LIGIE y Ley del IEPS):</strong>
+        <ul>
+          <li>Inscripción en <strong>Padrón de Importadores</strong> y Certificado de Libre Venta.</li>
+          <li>Cumplimiento de <strong>NOM-142-SSA1/SCFI</strong> y <strong>NOM-030</strong>: etiquetado sanitario en español y leyenda de abuso en el consumo.</li>
+          <li>Adhesión obligatoria del <strong>marbete fiscal del SAT</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOQUE 5 (AZUL PIZARRA - VIKTORIA) -->
+    <section class="topic-block" data-block="b5">
+      <div class="block-header">
+        <div class="block-num b5-bg">05</div>
+        <h2>Evaluación del Desempeño, Cultura Sustentable y Control de Mermas</h2>
+      </div>
+
+      <div class="ps-strip">
+        <div class="ps-box p">
+          <strong class="lbl-p">Problema de Control y Cohesión</strong>
+          Sin estándares éticos ni evaluación homogénea, las filiales operan desconectadas y el manejo informal de botellas dañadas en planta genera riesgos fiscales y de calidad.
+        </div>
+        <div class="ps-box s">
+          <strong class="lbl-s">Solución de Gobierno y Cultura</strong>
+          Evaluación <strong>360°</strong> con metas sustentables de <strong>Empresa B</strong>, y protocolo tributario estricto ante el <strong>SII</strong> (destrucción bajo acta notarial vs. venta interna controlada).
+        </div>
+      </div>
+
+      <div class="memory-strip">
+        <div class="mem-item mem-b5">
+          <div class="mem-val">Evaluación 360°</div>
+          <div class="mem-lbl">Medición de resultados + liderazgo intercultural en mandos medios</div>
+        </div>
+        <div class="mem-item mem-b5">
+          <div class="mem-val">Estándar Empresa B</div>
+          <div class="mem-lbl">KPIs ambientales y de seguridad integrados al desempeño laboral</div>
+        </div>
+        <div class="mem-item mem-b5">
+          <div class="mem-val">Control SII Chile</div>
+          <div class="mem-lbl">Destrucción bajo acta notarial vs. reproceso o venta interna controlada</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="data-card">
+          <h3>1. Gestión del Desempeño 360°</h3>
+          <ul>
+            <li><strong>Evaluación Multifuente:</strong> Retroalimentación de jefe directo, pares, colaboradores y autoevaluación.</li>
+            <li><strong>Competencias Globales:</strong> Se evalúa tanto el cumplimiento de objetivos operativos/comerciales como la capacidad de coordinación entre sedes de distintos países.</li>
+            <li><strong>Desarrollo y Sucesión:</strong> Identificación de talento clave en filiales para puestos de liderazgo regional.</li>
+          </ul>
+        </div>
+
+        <div class="data-card">
+          <h3>2. Cultura Organizacional y Sustentabilidad</h3>
+          <ul>
+            <li><strong>Alineación Empresa B:</strong> Los objetivos de gestión hídrica, reducción de huella de carbono y cero accidentes forman parte de las metas del personal.</li>
+            <li><strong>Cohesión Interna:</strong> Canales corporativos unificados que conectan áreas agrícolas, enológicas y comerciales.</li>
+          </ul>
+        </div>
+
+        <div class="data-card">
+          <h3>3. Ética y Control de Mermas en Planta (SII)</h3>
+          <ul>
+            <li><strong>Prohibición de Regalos Informales:</strong> En Chile, ninguna botella puede regalarse libremente en planta por control de calidad y fiscalización del <strong>Servicio de Impuestos Internos (SII)</strong>.</li>
+            <li><strong>Destrucción bajo Acta Notarial:</strong> Botellas con fallas graves o contaminación se destruyen ante notario para acreditar rebaja tributaria.</li>
+            <li><strong>Reproceso o Venta Interna:</strong> Daños solo estéticos (etiqueta mal pegada o caja aplastada) pasan a re-etiquetado o a <strong>ventas internas controladas</strong> para empleados.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Filtro interactivo por color de integrante
+    const pills = document.querySelectorAll('.pill');
+    const blocks = document.querySelectorAll('.topic-block');
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const filter = pill.dataset.filter;
+
+        blocks.forEach(block => {
+          if (filter === 'all' || block.dataset.block === filter) {
+            block.classList.remove('dimmed');
+          } else {
+            block.classList.add('dimmed');
+          }
         });
+      });
+    });
 
-        // Interactive Pillar Tabs in Part 2
-        function activatePillar(pillarId) {
-            // Hide all tab contents
-            document.querySelectorAll('.tab-content').forEach(content => {
-                content.classList.remove('active');
-            });
+    // Pestañas aduaneras
+    const customsData = {
+      mx: `<strong>México (TLC Chile–México, Alianza del Pacífico, Ley Aduanera, LIGIE y Ley del IEPS):</strong>
+           <ul>
+             <li>Inscripción en <strong>Padrón de Importadores</strong> y Certificado de Libre Venta.</li>
+             <li>Cumplimiento de <strong>NOM-142-SSA1/SCFI</strong> y <strong>NOM-030</strong>: etiquetado sanitario en español y leyenda de abuso en el consumo.</li>
+             <li>Adhesión obligatoria del <strong>marbete fiscal del SAT</strong>.</li>
+           </ul>`,
+      cl: `<strong>Chile (Salida bajo Ley N.º 18.455 y Servicio Nacional de Aduanas):</strong>
+           <ul>
+             <li>Gestión ante el <strong>Servicio Nacional de Aduanas (SNA)</strong>, clasificación arancelaria y agente aduanal.</li>
+             <li>Inscripción en registro de bebidas alcohólicas del <strong>SAG</strong> y Certificado de Destinación Aduanera (CDA).</li>
+             <li>Informe de inspección agropecuaria, denominación de origen y boletín de análisis enológico (+ certificado de graduación si supera 14°).</li>
+           </ul>`,
+      us: `<strong>Estados Unidos y Canadá:</strong>
+           <ul>
+             <li><strong>EE. UU.:</strong> Registro de bodega ante <strong>FDA</strong>, notificación previa (<em>Prior Notice</em>), aprobación de etiqueta (<strong>COLA</strong>) y permiso federal de importador.</li>
+             <li><strong>Canadá:</strong> Autorización provincial (monopolios), certificado de análisis y etiquetado bilingüe (inglés/francés).</li>
+           </ul>`,
+      eu: `<strong>Reino Unido y Países Nórdicos:</strong>
+           <ul>
+             <li><strong>Reino Unido:</strong> Documento oficial <strong>VI-1</strong>, registro fiscal ante <strong>HMRC</strong> y etiqueta con nombre y dirección del importador británico.</li>
+             <li><strong>Países Nórdicos:</strong> Sistemas de monopolio estatal, normativa UE/EEE (etiquetado nutricional/ingredientes) y registro local de reciclaje de envases.</li>
+           </ul>`,
+      asia: `<strong>Asia y Sudamérica:</strong>
+           <ul>
+             <li><strong>China (Shanghái):</strong> Registro <strong>GACC</strong> del fabricante, etiqueta en chino simplificado y certificado sanitario/libre venta.</li>
+             <li><strong>Japón y Singapur:</strong> Notificación sanitaria ante Ministerio de Salud (Japón) y licencia ante <em>Singapore Food Agency</em> (Singapur).</li>
+             <li><strong>Brasil y Argentina:</strong> Licencia previa en <strong>SISCOMEX</strong> (Brasil); inscripción, certificado de libre circulación y contraetiqueta aprobada por el <strong>INV</strong> (Argentina).</li>
+           </ul>`
+    };
 
-            // Reset all tab buttons
-            document.querySelectorAll('.pillar-tab-btn').forEach(btn => {
-                btn.classList.remove('active', 'bg-burgundy', 'text-white', 'shadow-xs');
-                btn.classList.add('text-slatecorp-muted', 'hover:bg-parchment');
-            });
+    const cTabs = document.querySelectorAll('.c-tab');
+    const cPanel = document.getElementById('customs-content');
 
-            // Show target content
-            const targetContent = document.getElementById(pillarId);
-            if (targetContent) {
-                targetContent.classList.add('active');
-            }
-
-            // Highlight target button
-            const targetBtn = document.getElementById('btn-' + pillarId);
-            if (targetBtn) {
-                targetBtn.classList.add('active', 'bg-burgundy', 'text-white', 'shadow-xs');
-                targetBtn.classList.remove('text-slatecorp-muted', 'hover:bg-parchment');
-            }
-        }
-
-        // Filter Portfolio Table by Segment
-        function filterPortfolioTable() {
-            const filterValue = document.getElementById('segmentFilter').value;
-            const rows = document.querySelectorAll('#portfolioTable tbody tr');
-
-            rows.forEach(row => {
-                const segment = row.getAttribute('data-segment');
-                if (filterValue === 'all' || segment === filterValue) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-        }
-
-        // Real-time Search Filter on Comparative Matrix Table
-        function filterMatrixTable() {
-            const query = document.getElementById('matrixSearch').value.toLowerCase().trim();
-            const rows = document.querySelectorAll('#matrixTable tbody tr');
-
-            rows.forEach(row => {
-                const text = row.textContent.toLowerCase();
-                row.style.display = text.includes(query) ? '' : 'none';
-            });
-        }
-
-        // Print / Export Handler (ensures all tabs are visible when printing)
-        function prepareAndPrint() {
-            window.print();
-        }
-    </script>
+    cTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        cTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        cPanel.innerHTML = customsData[tab.dataset.market];
+      });
+    });
+  </script>
 </body>
 </html>

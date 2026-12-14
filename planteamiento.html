@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planteamiento del Problema y Simulador Cambiario | Viña Concha y Toro S.A.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-dark: #09192F;
+      --navy-primary: #0F2C59;
+      --blue-steel: #1E4E8C;
+      --bg-page: #F2F5FA;
+      --bg-card: #FFFFFF;
+      --bg-tint: #F7F9FC;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-light: #DCE3EE;
+
+      --prob-bg: #FEF2F2;
+      --prob-border: #DC2626;
+      --prob-text: #991B1B;
+      --gain-bg: #ECFDF5;
+      --gain-border: #059669;
+      --gain-text: #065F46;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
+
+    h1, h2 {
+      font-family: 'Merriweather', serif;
+      letter-spacing: -0.015em;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0.75rem 1.5rem;
+      box-shadow: 0 2px 12px rgba(9, 25, 47, 0.06);
+    }
+
+    .top-bar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-module {
+      background: #EBF1F9;
+      color: var(--navy-primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid #C7D7EE;
+    }
+
+    .btn-link {
+      text-decoration: none;
+      background: var(--navy-primary);
+      color: #FFF;
+      border-radius: 6px;
+      padding: 0.44rem 0.95rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-link:hover {
+      background: var(--blue-steel);
+    }
+
+    .btn-outline {
+      background: #FFF;
+      color: var(--navy-primary);
+      border: 1.5px solid var(--navy-primary);
+      border-radius: 6px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Portada */
+    .hero {
+      max-width: 1240px;
+      margin: 1.75rem auto 1.4rem;
+      padding: 2.3rem 2.25rem;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 60%, var(--blue-steel) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(9, 25, 47, 0.18);
+      border-bottom: 4px solid #38BDF8;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #BAE6FD;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 0.28rem 0.8rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: 2.15rem;
+      line-height: 1.22;
+      margin-bottom: 0.55rem;
+    }
+
+    .hero p {
+      color: #CBD5E1;
+      max-width: 920px;
+      font-size: 0.96rem;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* Tarjeta general */
+    .card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      border-top: 6px solid var(--navy-primary);
+      padding: 1.85rem 2rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .card-header h2 {
+      font-size: 1.42rem;
+      color: var(--text-main);
+    }
+
+    /* Nota aclaratoria cambiaria */
+    .fx-note {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-left: 5px solid var(--blue-steel);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      font-size: 0.89rem;
+      color: var(--text-main);
+      margin-bottom: 1.35rem;
+    }
+
+    /* Controles del Simulador */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .controls-panel {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 1.35rem;
+    }
+
+    .control-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+    }
+
+    .control-group label span.val-pill {
+      background: var(--navy-primary);
+      color: #FFF;
+      padding: 0.18rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .control-group label span.val-pill.danger {
+      background: #DC2626;
+    }
+
+    .control-group label span.val-pill.gain {
+      background: #059669;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy-primary);
+      cursor: pointer;
+    }
+
+    .range-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .preset-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border-light);
+      background: #FFF;
+      color: var(--text-main);
+      border-radius: 6px;
+      padding: 0.38rem 0.75rem;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--navy-primary);
+      background: #EBF1F9;
+    }
+
+    .preset-btn.gain {
+      border-color: #A7F3D0;
+      background: var(--gain-bg);
+      color: var(--gain-text);
+    }
+
+    .preset-btn.danger {
+      border-color: #FECACA;
+      background: var(--prob-bg);
+      color: var(--prob-text);
+    }
+
+    /* KPIs dinámicos */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .kpi-box {
+      background: #FFF;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 0.85rem;
+    }
+
+    .kpi-box.alert {
+      background: var(--prob-bg);
+      border-color: #FECACA;
+      border-left: 4px solid var(--prob-border);
+    }
+
+    .kpi-box.positive {
+      background: var(--gain-bg);
+      border-color: #A7F3D0;
+      border-left: 4px solid var(--gain-border);
+    }
+
+    .kpi-num {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .kpi-box.alert .kpi-num { color: var(--prob-text); }
+    .kpi-box.positive .kpi-num { color: var(--gain-text); }
+
+    .kpi-lbl {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Histograma Visual */
+    .histogram-panel {
+      background: #FFF;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 1.35rem;
+    }
+
+    .hist-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--text-main);
+    }
+
+    .hist-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .hist-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .hist-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .hist-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      gap: 0.5rem;
+    }
+
+    .hist-track {
+      width: 100%;
+      height: 28px;
+      background: #EEF2F7;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      position: relative;
+    }
+
+    .hist-fill-sales {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-primary), var(--blue-steel));
+      transition: width 0.3s ease;
+      display: flex;
+      align-items: center;
+      padding-left: 0.65rem;
+      color: #FFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hist-fill-gain {
+      height: 100%;
+      background: #059669;
+      transition: width 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .hist-fill-loss {
+      height: 100%;
+      background: repeating-linear-gradient(
+        45deg,
+        #DC2626,
+        #DC2626 8px,
+        #B91C1C 8px,
+        #B91C1C 16px
+      );
+      transition: width 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .hist-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      margin-top: 1.15rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+    }
+
+    .leg-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    /* Cadena Causal Inversa */
+    .chain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .chain-step {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--navy-primary);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+
+    .chain-step.step-loss {
+      border-top-color: var(--prob-border);
+      background: #FFFBFB;
+    }
+
+    .step-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue-steel);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .chain-step.step-loss .step-num {
+      color: var(--prob-text);
+    }
+
+    .chain-step h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.45rem;
+      color: var(--text-main);
+    }
+
+    .chain-step p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      .top-bar, .preset-btns { display: none; }
+      .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <nav class="top-bar">
+    <div class="top-bar-inner">
+      <div class="nav-group">
+        <span class="badge-module">01 · Planteamiento del Problema (Efecto Dólar / Peso Chileno)</span>
+      </div>
+      <div class="nav-group">
+        <button class="btn-outline" onclick="window.print()">Imprimir / PDF</button>
+        <a href="index.html" class="btn-link">Ir al Diagnóstico Completo (5 Bloques) →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Portada -->
+  <header class="hero">
+    <span class="hero-tag">Planteamiento del Problema · De lo Macroeconómico al Talento Humano</span>
+    <h1>¿Por qué cayó 7.7 % la utilidad de Viña Concha y Toro?</h1>
+    <p>Como las ventas de Viña Concha y Toro son casi completamente en <strong>dólares</strong>, ocurre una regla inversa: <strong>si el peso chileno vale menos, obtienen más dólares de rendimiento y ganan; pero si el peso chileno gana valor, obtienen menos dólares efectivos y pierden dinero (-7.7 % en utilidad)</strong>.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- BLOQUE 1: HISTOGRAMA Y SIMULADOR CAMBIARIO -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Histograma de Ventas en Dólares según el Valor del Peso Chileno</h2>
+      </div>
+
+      <div class="fx-note">
+        <strong>La regla del negocio exportador (100 % en dólares):</strong> Sobre una operación base equivalente a <strong>$807,500 millones de CLP</strong> (<strong>US$ 850 millones</strong> en ventas internacionales), una variación de apenas unos centavos o pesos en el valor del peso chileno cambia drásticamente los millones de dólares efectivos que quedan después de cubrir costos en Chile: <strong>a menor valor del peso chileno, más dólares ganan; a mayor valor del peso chileno, menos dólares les quedan (-US$ 65 millones / -7.7 % de utilidad)</strong>.
+      </div>
+
+      <div class="sim-grid">
+        <!-- Panel de Simulación -->
+        <div class="controls-panel">
+          <div class="control-group">
+            <label for="clpValueSlider">
+              <span>Valor del Peso Chileno (CLP):</span>
+              <span class="val-pill danger" id="clpDisplay">+8.3 % más caro (Pierden dólares)</span>
+            </label>
+            <input type="range" id="clpValueSlider" min="-10" max="15" value="8.3" step="0.1" />
+            <div class="range-hints">
+              <span>-10% (Peso barato = +USD)</span>
+              <span>0% Base</span>
+              <span>+15% (Peso caro = -USD)</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="salesBaseSlider">
+              <span>Volumen Base de Ventas Exportadas:</span>
+              <span class="val-pill" id="salesDisplay">US$ 850 M</span>
+            </label>
+            <input type="range" id="salesBaseSlider" min="600" max="1100" value="850" step="10" />
+            <div class="range-hints">
+              <span>US$ 600 M</span>
+              <span>Ref. Global</span>
+              <span>US$ 1,100 M</span>
+            </div>
+          </div>
+
+          <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-bottom:0.35rem;">Compara ambos extremos en vivo:</div>
+          <div class="preset-btns">
+            <button class="preset-btn gain" onclick="setScenario(-7.0, 850)">Peso vale menos (-7% → +USD)</button>
+            <button class="preset-btn" onclick="setScenario(0, 850)">Escenario Base (0%)</button>
+            <button class="preset-btn danger" onclick="setScenario(8.3, 850)">Peso gana valor (+8.3% → -7.7% Util.)</button>
+            <button class="preset-btn danger" onclick="setScenario(13.0, 850)">Peso muy fuerte (+13% → -USD)</button>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-box" id="boxUsdDelta">
+              <div class="kpi-num" id="kpiUsdDelta">-US$ 65.1 M</div>
+              <div class="kpi-lbl">Diferencia en Millones de Dólares</div>
+            </div>
+            <div class="kpi-box" id="boxEffectiveUsd">
+              <div class="kpi-num" id="kpiEffectiveUsd">US$ 784.9 M</div>
+              <div class="kpi-lbl">Dólares efectivos tras ajuste CLP</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num" id="kpiCents">-$73 CLP/USD</div>
+              <div class="kpi-lbl">Variación cambiaria por dólar</div>
+            </div>
+            <div class="kpi-box" id="boxProfit">
+              <div class="kpi-num" id="kpiProfitHit">-7.7 %</div>
+              <div class="kpi-lbl">Impacto directo en Utilidad</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Histograma Comparativo -->
+        <div class="histogram-panel">
+          <div class="hist-title">Histograma: Dólares Efectivos según el Valor del Peso Chileno</div>
+          <div class="hist-sub">Muestra cómo el mismo volumen de ventas rinde <strong>más dólares</strong> cuando el peso chileno vale menos (verde) y <strong>pierde decenas de millones de dólares</strong> cuando el peso chileno gana valor (rojo).</div>
+
+          <div class="hist-bars" id="histogramBars">
+            <!-- Se renderiza dinámicamente con JS -->
+          </div>
+
+          <div class="hist-legend">
+            <span class="leg-item"><span class="leg-dot" style="background:var(--navy-primary);"></span>Dólares efectivos disponibles (Millones USD)</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#059669;"></span>Dólares extra ganados (peso vale menos)</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#DC2626;"></span>Dólares perdidos (peso gana valor)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2: LA REACCIÓN EN CADENA HACIA EL TALENTO HUMANO -->
+    <section class="card">
+      <div class="card-header">
+        <h2>El Efecto Inverso: ¿Cómo llega esta pérdida de dólares a los trabajadores?</h2>
+      </div>
+
+      <div class="chain-grid">
+        <div class="chain-step">
+          <span class="step-num">Paso 1 · Entorno Cambiario</span>
+          <h3>El Peso Chileno Gana Valor</h3>
+          <p>Al fortalecerse la moneda local (+8.3 %), cada dólar que entra por exportaciones vale menos pesos y se pierden más de <strong>US$ 65 millones</strong> en poder de compra operativo.</p>
+        </div>
+
+        <div class="chain-step step-loss">
+          <span class="step-num">Paso 2 · Contracción Financiera</span>
+          <h3>Caída del 7.7 % en la Utilidad</h3>
+          <p>Aunque el volumen físico vendido en dólares es alto, los costos internos en Chile (salarios, viñedos y bodegas) encarecen en dólares y recortan la utilidad neta en <strong>7.7 %</strong>.</p>
+        </div>
+
+        <div class="chain-step step-loss">
+          <span class="step-num">Paso 3 · Contención de Costos</span>
+          <h3>Presión sobre Nómina y Productividad</h3>
+          <p>Para compensar esos millones de dólares perdidos, la empresa frena aumentos salariales, congela bonos variables y exige mayor eficiencia operativa a sus 2,430+ colaboradores.</p>
+        </div>
+
+        <div class="chain-step">
+          <span class="step-num">Paso 4 · Triple Choque Motivacional</span>
+          <h3>Desajuste en Maslow, Teoría X/Y y Vroom</h3>
+          <p>Se amenaza la seguridad salarial (<strong>Maslow</strong>), las jefaturas endurecen el control operativo (<strong>Teoría X</strong>) y se rompe la relación esfuerzo–bono (<strong>Vroom</strong>), detonando tensión sindical.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const clpSlider = document.getElementById('clpValueSlider');
+    const salesSlider = document.getElementById('salesBaseSlider');
+    const BASE_FX = 950;
+
+    function formatUsd(num) {
+      return num.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
+    function setScenario(clpPct, sales) {
+      clpSlider.value = clpPct;
+      salesSlider.value = sales;
+      updateSimulation();
+    }
+
+    function updateSimulation() {
+      const clpPct = Number(clpSlider.value); // negativo = peso vale menos (+USD), positivo = peso vale más (-USD)
+      const baseUsd = Number(salesSlider.value);
+
+      // Si el peso gana clpPct%, los dólares efectivos equivalentes caen proporcionalmente: baseUsd / (1 + clpPct/100)
+      const effectiveUsd = baseUsd / (1 + clpPct / 100);
+      const deltaUsd = effectiveUsd - baseUsd;
+      const fx = Math.round(BASE_FX / (1 + clpPct / 100));
+      const diffClpPerUsd = fx - BASE_FX;
+
+      // Calibración: a +8.3% de apreciación del peso (-US$ 65.1M sobre 850M), la utilidad cae -7.7%
+      const profitImpact = ((clpPct / 8.3) * -7.7).toFixed(1);
+
+      const clpPill = document.getElementById('clpDisplay');
+      if (clpPct > 0) {
+        clpPill.textContent = `+${clpPct.toFixed(1)} % valor CLP (Menos USD)`;
+        clpPill.className = 'val-pill danger';
+      } else if (clpPct < 0) {
+        clpPill.textContent = `${clpPct.toFixed(1)} % valor CLP (Más USD)`;
+        clpPill.className = 'val-pill gain';
+      } else {
+        clpPill.textContent = `0.0 % Base ($950 CLP/USD)`;
+        clpPill.className = 'val-pill';
+      }
+
+      document.getElementById('salesDisplay').textContent = `US$ ${baseUsd} M`;
+      document.getElementById('kpiEffectiveUsd').textContent = `US$ ${formatUsd(effectiveUsd)} M`;
+      document.getElementById('kpiCents').textContent = `${diffClpPerUsd >= 0 ? '+' : ''}$${diffClpPerUsd} CLP/USD`;
+
+      const boxDelta = document.getElementById('boxUsdDelta');
+      const boxProfit = document.getElementById('boxProfit');
+
+      if (deltaUsd < -0.05) {
+        document.getElementById('kpiUsdDelta').textContent = `-US$ ${formatUsd(Math.abs(deltaUsd))} M`;
+        document.getElementById('kpiProfitHit').textContent = `${profitImpact} %`;
+        boxDelta.className = 'kpi-box alert';
+        boxProfit.className = 'kpi-box alert';
+      } else if (deltaUsd > 0.05) {
+        document.getElementById('kpiUsdDelta').textContent = `+US$ ${formatUsd(deltaUsd)} M`;
+        document.getElementById('kpiProfitHit').textContent = `+${Math.abs(profitImpact)} %`;
+        boxDelta.className = 'kpi-box positive';
+        boxProfit.className = 'kpi-box positive';
+      } else {
+        document.getElementById('kpiUsdDelta').textContent = `US$ 0.0 M (Base)`;
+        document.getElementById('kpiProfitHit').textContent = `0.0 %`;
+        boxDelta.className = 'kpi-box';
+        boxProfit.className = 'kpi-box';
+      }
+
+      // Barras ordenadas de mayor ganancia de dólares (peso barato) a mayor pérdida (peso caro)
+      const scenarios = [
+        { name: 'Peso vale menos (-7.0% CLP · Dan más dólares)', pct: -7.0, active: false },
+        { name: 'Escenario Base (0.0% CLP · $950/USD)', pct: 0, active: false },
+        { name: `Simulación Actual (${clpPct >= 0 ? '+' : ''}${clpPct.toFixed(1)}% valor CLP)`, pct: clpPct, active: true },
+        { name: 'Peso gana valor (+8.3% CLP · -7.7% Utilidad)', pct: 8.3, active: false }
+      ];
+
+      const maxScaleUsd = baseUsd / (1 - 0.12); // escala máxima para que quepan las barras verdes
+      const container = document.getElementById('histogramBars');
+      container.innerHTML = '';
+
+      scenarios.forEach(sc => {
+        const scUsd = baseUsd / (1 + sc.pct / 100);
+        const scDelta = scUsd - baseUsd;
+
+        let mainPct, extraPct, statusHtml, extraBarHtml = '';
+
+        if (scDelta > 0.05) {
+          // Peso barato -> base completa en azul + excedente en verde
+          mainPct = (baseUsd / maxScaleUsd) * 100;
+          extraPct = (scDelta / maxScaleUsd) * 100;
+          statusHtml = `<strong style="color:#059669;">+US$ ${formatUsd(scDelta)} M extra</strong>`;
+          extraBarHtml = `<div class="hist-fill-gain" style="width:${extraPct.toFixed(1)}%">+US$ ${formatUsd(scDelta)} M</div>`;
+        } else if (scDelta < -0.05) {
+          // Peso caro -> dólares efectivos en azul + dólares perdidos en rojo
+          const lossUsd = Math.abs(scDelta);
+          mainPct = (scUsd / maxScaleUsd) * 100;
+          extraPct = (lossUsd / maxScaleUsd) * 100;
+          statusHtml = `<strong style="color:#DC2626;">-US$ ${formatUsd(lossUsd)} M perdidos</strong>`;
+          extraBarHtml = `<div class="hist-fill-loss" style="width:${extraPct.toFixed(1)}%">-US$ ${formatUsd(lossUsd)} M</div>`;
+        } else {
+          mainPct = (baseUsd / maxScaleUsd) * 100;
+          statusHtml = `<span>Base (US$ ${formatUsd(baseUsd)} M)</span>`;
+        }
+
+        const row = document.createElement('div');
+        row.className = 'hist-row';
+        row.innerHTML = `
+          <div class="hist-meta">
+            <span style="${sc.active ? 'color:var(--navy-primary); font-weight:800;' : ''}">${sc.name}</span>
+            <span>US$ ${formatUsd(scUsd)} M (${statusHtml})</span>
+          </div>
+          <div class="hist-track" style="${sc.active ? 'outline: 2px solid var(--navy-primary); outline-offset: 2px;' : ''}">
+            <div class="hist-fill-sales" style="width:${mainPct.toFixed(1)}%">US$ ${formatUsd(scUsd)} M</div>
+            ${extraBarHtml}
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    clpSlider.addEventListener('input', updateSimulation);
+    salesSlider.addEventListener('input', updateSimulation);
+    updateSimulation();
+  </script>
+</body>
+</html>

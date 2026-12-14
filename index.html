@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gestión del Talento Humano Internacional | Viña Concha y Toro S.A.</title>
+  <title>Diagnóstico Organizacional y Gestión del Talento Humano | Viña Concha y Toro S.A.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
@@ -28,17 +28,17 @@
       --sol-border: #1D4ED8;
       --sol-text: #1E3A8A;
 
-      /* 5 Variaciones de tonos azules por integrante */
-      --b1-color: #0F2C59;   /* Azul Marino - Jesús */
+      /* 5 Variaciones de tonos azules por bloque */
+      --b1-color: #0F2C59;   /* Azul Marino - Inicio / Resultados, Problema (-7.7%) y Teoría de Vroom */
       --b1-soft: #EBF1F9;
-      --b2-color: #1D63B8;   /* Azul Cobalto - Claudia */
-      --b2-soft: #EBF4FF;
-      --b3-color: #0E7490;   /* Azul Cerceta - Mireya */
-      --b3-soft: #ECFEFF;
-      --b4-color: #3730A3;   /* Azul Índigo - Alondra */
-      --b4-soft: #EEF2FF;
-      --b5-color: #2B4C65;   /* Azul Pizarra - Viktoria */
-      --b5-soft: #EDF2F7;
+      --b2-color: #3730A3;   /* Azul Índigo - Objetivos, Maslow, Teoría X/Y y Marco Teórico */
+      --b2-soft: #EEF2FF;
+      --b3-color: #2B4C65;   /* Azul Pizarra - Segmentos y Desempeño */
+      --b3-soft: #EDF2F7;
+      --b4-color: #0E7490;   /* Azul Cerceta - Metrología y Capacitación */
+      --b4-soft: #ECFEFF;
+      --b5-color: #1D63B8;   /* Azul Cobalto - Ética y Presupuesto */
+      --b5-soft: #EBF4FF;
     }
 
     * {
@@ -137,6 +137,30 @@
     .pill[data-filter="b5"] .swatch { background: var(--b5-color); }
     .pill[data-filter="b5"].active { background: var(--b5-color); border-color: var(--b5-color); }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-sim {
+      text-decoration: none;
+      background: #EBF1F9;
+      color: var(--navy-primary);
+      border: 1.5px solid var(--navy-primary);
+      border-radius: 6px;
+      padding: 0.38rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .btn-sim:hover {
+      background: var(--navy-primary);
+      color: #FFF;
+    }
+
     .btn-print {
       background: var(--navy-primary);
       color: #FFF;
@@ -182,7 +206,7 @@
 
     .hero p {
       color: #CBD5E1;
-      max-width: 860px;
+      max-width: 900px;
       font-size: 0.96rem;
     }
 
@@ -383,13 +407,69 @@
       color: var(--text-main);
     }
 
-    .data-card ul {
+    .data-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .data-card ul, .data-card ol {
       padding-left: 1.15rem;
       font-size: 0.88rem;
       color: var(--text-muted);
     }
 
-    .data-card ul li { margin-bottom: 0.42rem; }
+    .data-card ul li, .data-card ol li { margin-bottom: 0.42rem; }
+
+    /* Etiqueta de choque teórico dentro de tarjetas */
+    .clash-tag {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.45rem 0.7rem;
+      background: #FEF2F2;
+      border-left: 3px solid #DC2626;
+      border-radius: 4px;
+      font-size: 0.83rem;
+      color: #7F1D1D;
+    }
+
+    /* Diagrama lineal de la Ecuación de Vroom */
+    .vroom-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin: 0.85rem 0 1.25rem;
+    }
+
+    .vroom-node {
+      background: var(--b1-soft);
+      border: 1px solid #C7D7EE;
+      border-top: 4px solid var(--b1-color);
+      border-radius: 8px;
+      padding: 0.95rem 1rem;
+    }
+
+    .vroom-node.broken {
+      background: var(--prob-bg);
+      border-color: #FECACA;
+      border-top-color: var(--prob-border);
+    }
+
+    .vroom-node h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .vroom-node.broken h4 {
+      color: var(--prob-text);
+    }
+
+    .vroom-node p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
 
     /* Fichas rápidas de memorización */
     .memory-strip {
@@ -491,9 +571,11 @@
       font-weight: 600;
     }
 
+    .th-b1 { background: var(--b1-color); }
     .th-b2 { background: var(--b2-color); }
     .th-b3 { background: var(--b3-color); }
     .th-b4 { background: var(--b4-color); }
+    .th-b5 { background: var(--b5-color); }
 
     td {
       padding: 0.8rem 1rem;
@@ -504,7 +586,7 @@
     tr:last-child td { border-bottom: none; }
     tr:nth-child(even) td { background: #F8FAFC; }
 
-    /* Pestañas aduaneras */
+    /* Pestañas interactivas de Metrología */
     .customs-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -530,7 +612,7 @@
 
     .customs-panel {
       background: var(--b4-soft);
-      border: 1px solid rgba(55, 48, 163, 0.2);
+      border: 1px solid rgba(14, 116, 144, 0.25);
       border-radius: 10px;
       padding: 1.15rem;
       font-size: 0.88rem;
@@ -544,6 +626,30 @@
 
     .customs-panel ul li { margin-bottom: 0.35rem; }
 
+    /* Caja de síntesis final */
+    .synthesis-box {
+      margin-top: 1.35rem;
+      background: var(--b5-soft);
+      border: 1px solid rgba(29, 99, 184, 0.25);
+      border-left: 5px solid var(--b5-color);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+    }
+
+    .synthesis-box h3 {
+      font-size: 1rem;
+      color: var(--navy-dark);
+      margin-bottom: 0.55rem;
+    }
+
+    .synthesis-box p {
+      font-size: 0.89rem;
+      color: var(--text-main);
+      margin-bottom: 0.65rem;
+    }
+
+    .synthesis-box p:last-child { margin-bottom: 0; }
+
     @media print {
       .top-bar, .customs-tabs { display: none; }
       .topic-block, .axis-card { break-inside: avoid; opacity: 1 !important; }
@@ -555,24 +661,27 @@
   <!-- Barra de selección por código de color -->
   <nav class="top-bar" aria-label="Filtro por color">
     <div class="top-bar-inner">
-      <span class="bar-label">Código de Color por Integrante:</span>
+      <span class="bar-label">Código de Color por Sección:</span>
       <div class="color-pills">
         <button class="pill active" data-filter="all">Vista Completa</button>
-        <button class="pill" data-filter="b1"><span class="swatch"></span>Jesús</button>
-        <button class="pill" data-filter="b2"><span class="swatch"></span>Claudia</button>
-        <button class="pill" data-filter="b3"><span class="swatch"></span>Mireya</button>
-        <button class="pill" data-filter="b4"><span class="swatch"></span>Alondra</button>
-        <button class="pill" data-filter="b5"><span class="swatch"></span>Viktoria</button>
+        <button class="pill" data-filter="b1"><span class="swatch"></span>Resultados, Problema y Vroom</button>
+        <button class="pill" data-filter="b2"><span class="swatch"></span>Objetivos, Maslow y X/Y</button>
+        <button class="pill" data-filter="b3"><span class="swatch"></span>Segmentos</button>
+        <button class="pill" data-filter="b4"><span class="swatch"></span>Metrología</button>
+        <button class="pill" data-filter="b5"><span class="swatch"></span>Ética y Presupuesto</button>
       </div>
-      <button class="btn-print" onclick="window.print()">Imprimir / PDF</button>
+      <div class="nav-actions">
+        <a href="planteamiento.html" class="btn-sim">← Ver Histograma Cambiario</a>
+        <button class="btn-print" onclick="window.print()">Imprimir / PDF</button>
+      </div>
     </div>
   </nav>
 
   <!-- Portada Corporativa -->
   <header class="hero">
-    <span class="hero-tag">Gestión del Talento Humano Internacional</span>
+    <span class="hero-tag">Proyecto Integrador · Diagnóstico Organizacional y Gestión del Talento Humano</span>
     <h1>Viña Concha y Toro S.A.</h1>
-    <p>Diagnóstico del choque cultural y legal entre la casa matriz (Chile) y la filial comercial (México), y diseño de soluciones en Gestión del Talento Humano.</p>
+    <p>Análisis del impacto interno detonado por la caída del 7.7 % en la utilidad tras el fortalecimiento del peso chileno, contrastando la <strong>Teoría de las Expectativas de Vroom</strong>, la <strong>Pirámide de Maslow</strong> y la <strong>Teoría X y Y de McGregor</strong> bajo un enfoque contingente y antropocéntrico.</p>
   </header>
 
   <main class="container">
@@ -580,93 +689,143 @@
     <!-- EJE CENTRAL: PROBLEMA VS SOLUCIÓN -->
     <section class="master-axis">
       <div class="axis-card problem">
-        <span class="axis-badge badge-prob">El Problema Central</span>
-        <h3>Riesgo de Etnocentrismo Laboral y Cultural (Chile → México)</h3>
+        <span class="axis-badge badge-prob">El Problema Detonante (Efecto Inverso)</span>
+        <h3>Contracción del 7.7 % en Utilidad por Fortalecimiento del Peso Chileno</h3>
         <ul>
-          <li><strong>Incumplimiento legal:</strong> Aplicar en México la jornada chilena (42 h) o el pago de horas extra al 150% viola la Ley Federal del Trabajo (48 h, horas extra al 200%/300% y constancias DC-3).</li>
-          <li><strong>Parálisis operativa y rotación:</strong> Ignorar la <em>Ley Seca</em> electoral o fechas de alto peso cultural mexicano (10 de mayo, 2 de noviembre, 12 de diciembre) desmotiva al personal y frena promociones.</li>
-          <li><strong>Fallas aduaneras y de calidad:</strong> Falta de capacitación local detiene embarques (NOM-142, marbetes SAT), mientras que la falta de movilidad técnica compromete la calidad del vino.</li>
+          <li><strong>Choque externo de arriba hacia abajo:</strong> A diferencia de las empresas donde una mala gestión interna provoca pérdidas, aquí las ventas en dólares pierden rendimiento efectivo cuando el peso chileno gana valor (+8.3 %), evaporando más de US$ 65 millones y recortando la utilidad en <strong>7.7 %</strong>.</li>
+          <li><strong>Ruptura de la Expectativa de Vroom y triple choque:</strong> Al congelar bonos y exigir mayor rendimiento, se rompe el puente <em>Esfuerzo → Recompensa</em> (<strong>Vroom</strong>), se amenaza la seguridad base (<strong>Maslow</strong>) y las jefaturas endurecen el control (<strong>Teoría X</strong>).</li>
+          <li><strong>Tensión operativa y sindical:</strong> La sobrecarga laboral y la estrechez salarial presionan el clima interno en planta, viñedos y áreas comerciales.</li>
         </ul>
       </div>
 
       <div class="axis-card solution">
         <span class="axis-badge badge-sol">La Solución Estratégica</span>
-        <h3>Modelo Transnacional de Gestión del Talento Humano</h3>
+        <h3>Reconstrucción de Expectativas + Enfoque Contingente y Antropocéntrico</h3>
         <ul>
-          <li><strong>Estandarización Global (Enología y Ética):</strong> Expatriación selectiva de enólogos chilenos (PCNs), evaluación 360°, metas sustentables Empresa B y control notarial de mermas (SII).</li>
-          <li><strong>Tropicalización Local (Filial México):</strong> Contratación de talento mexicano (HCNs) en ventas y aduanas, adaptación de nóminas/turnos a la LFT y reasignación operativa en Ley Seca.</li>
-          <li><strong>Capacitación Dual:</strong> Formación digital y técnica corporativa (233,948 h en 2025) combinada con cumplimiento legal mexicano (Art. 153-A LFT y normativa aduanera).</li>
+          <li><strong>Reparar la ecuación de Vroom y Maslow:</strong> Blindar la estabilidad salarial base, transparentar con los sindicatos el origen cambiario del ajuste y vincular incentivos a metas controlables de calidad y cero mermas.</li>
+          <li><strong>Migración de Teoría X a Teoría Y:</strong> Aprovechar las <strong>233,948 horas de capacitación</strong> y la precisión metrológica para dar autonomía técnica al personal y diferenciar metas según el segmento de vino.</li>
+          <li><strong>Gobernanza ética y presupuestal:</strong> Proteger la inversión en desarrollo humano y mantener el control fiscal estricto ante el SII.</li>
         </ul>
       </div>
     </section>
 
-    <!-- BLOQUE 1 (AZUL MARINO - JESÚS) -->
+    <!-- BLOQUE 1 (AZUL MARINO - INICIO, RESULTADOS, PROBLEMA (-7.7%) Y TEORÍA DE VROOM) -->
     <section class="topic-block" data-block="b1">
       <div class="block-header">
         <div class="block-num b1-bg">01</div>
-        <h2>Historia, Presencia Global y Organigrama Corporativo</h2>
+        <h2>Inicio, Problema (-7.7 % Utilidad), Teoría de Vroom y Diagnóstico de Resultados</h2>
       </div>
 
       <div class="ps-strip">
         <div class="ps-box p">
-          <strong class="lbl-p">Problema Operativo</strong>
-          Coordinar una plantilla permanente (~3,500+ empleados) más miles de trabajadores agrícolas temporales de vendimia (febrero–mayo) a través de 3 países productores y +130 mercados comerciales.
+          <strong class="lbl-p">Detonante Económico y Choque en Vroom</strong>
+          Al fortalecerse el peso chileno, las ventas internacionales en dólares rinden menos y la utilidad cae <strong>7.7 %</strong>. La empresa congela bonos pese al esfuerzo operativo, rompiendo la <strong>instrumentalidad de Vroom</strong> (<em>desempeño alto sin recompensa</em>).
         </div>
         <div class="ps-box s">
-          <strong class="lbl-s">Solución Organizacional</strong>
-          Estructura vertical dirigida desde Chile (CEO Eduardo Guilisasti y Gestión de Personas con Pegly Holod) con gerencias regionales especializadas y filiales comerciales locales en México.
+          <strong class="lbl-s">Respuesta Diagnóstica Integral</strong>
+          Mapear los factores individuales, organizacionales y externos de sus 2,430+ colaboradores y rediseñar metas alcanzables en calidad y reducción de mermas para devolver certeza al esfuerzo del trabajador.
         </div>
       </div>
 
       <div class="memory-strip">
         <div class="mem-item mem-b1">
-          <div class="mem-val">1883</div>
-          <div class="mem-lbl">Fundación en Valle del Maipo, Chile (Don Melchor Concha y Toro)</div>
+          <div class="mem-val">-7.7 %</div>
+          <div class="mem-lbl">Caída en utilidad detonada por el fortalecimiento del peso chileno</div>
         </div>
         <div class="mem-item mem-b1">
-          <div class="mem-val">+130 Países</div>
-          <div class="mem-lbl">Presencia comercial global con oficinas propias en mercados clave</div>
+          <div class="mem-val">1883 / +130</div>
+          <div class="mem-lbl">Viña vitivinícola fundada en Valle del Maipo (Chile); +130 mercados</div>
         </div>
         <div class="mem-item mem-b1">
           <div class="mem-val">3 Orígenes</div>
-          <div class="mem-lbl">Producción en Chile, Argentina (Trivento) y EE. UU. (Bonterra)</div>
+          <div class="mem-lbl">Operaciones productivas en Chile, Argentina (Trivento) y EE. UU. (Bonterra)</div>
         </div>
         <div class="mem-item mem-b1">
           <div class="mem-val">Feb – May</div>
-          <div class="mem-lbl">Temporada de vendimia con contratación agrícola estacional</div>
+          <div class="mem-lbl">Vendimia con alta contratación estacional y presión operativa</div>
         </div>
       </div>
 
+      <h3 class="sub-title b1-accent">Enfoque de la Teoría de las Expectativas de Vroom: ¿Dónde Choca?</h3>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.5rem;">
+        Según Víctor Vroom, la motivación resulta de multiplicar <strong>Expectativa × Instrumentalidad × Valencia</strong>. Cuando el peso chileno gana valor y cae la utilidad un 7.7 %, la cadena se fractura exactamente en el segundo eslabón:
+      </p>
+      <div class="vroom-flow">
+        <div class="vroom-node">
+          <h4>1. Expectativa (Esfuerzo → Desempeño)</h4>
+          <p>El operario de bodega o vendedor sabe que si trabaja más duro y aplica su capacitación técnica logrará cumplir las cuotas de producción y calidad.</p>
+        </div>
+        <div class="vroom-node broken">
+          <h4>2. Instrumentalidad (Desempeño → Premio) · ¡CHOCA AQUÍ!</h4>
+          <p>Aunque el trabajador rinda al 110 %, el tipo de cambio recorta la utilidad global (-7.7 %) y la empresa congela los bonos. El esfuerzo deja de traducirse en recompensa.</p>
+        </div>
+        <div class="vroom-node">
+          <h4>3. Valencia (Valor del Premio)</h4>
+          <p>El bono económico y la estabilidad tienen altísimo valor para el personal ante el alza del costo de vida en pesos fuertes; al perderse, la motivación cae de golpe.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-title b1-accent">Diagnóstico de los Factores que Influyen en la Problemática</h3>
       <div class="grid-3">
         <div class="data-card">
-          <h3>Datos Históricos Clave</h3>
+          <h3>A. Factores Individuales</h3>
           <ul>
-            <li><strong>1883:</strong> Fundación en Pirque, Valle del Maipo (Chile), introduciendo cepas nobles de Burdeos, Francia (Cabernet Sauvignon, Sauvignon Blanc, Merlot y Carmenère).</li>
-            <li><strong>Marca Emblema:</strong> Creación de <em>Casillero del Diablo</em> como reserva privada; principal motor de posicionamiento internacional.</li>
-            <li><strong>Integración Vertical:</strong> Control directo desde el cultivo agrícola y vinificación hasta la distribución en filiales extranjeras.</li>
+            <li><strong>Autoestima y confianza:</strong> La restricción de bonos por la caída del 7.7 % deteriora la confianza en el sistema de incentivos (ruptura de <em>Vroom</em>) si no se comunica su origen cambiario.</li>
+            <li><strong>Creatividad e iniciativa:</strong> Es necesario fortalecerla para que operarios y enólogos optimicen procesos sin requerir mayor presupuesto.</li>
+            <li><strong>Actitud activa y asertividad:</strong> Clave en mandos medios para absorber reasignaciones de carga sin caer en desgaste emocional.</li>
           </ul>
         </div>
 
         <div class="data-card">
-          <h3>Operación en México y Filiales</h3>
+          <h3>B. Factores Organizacionales</h3>
           <ul>
-            <li><strong>Filial México:</strong> Empresas dedicadas a la importación, comercialización y distribución directa en autoservicios y centros de consumo.</li>
-            <li><strong>Alianza Productiva:</strong> Participación accionaria en <em>Tablas Taller Agrícola</em>, vinculada con la producción de vino mexicano.</li>
-            <li><strong>Red Comercial Propia:</strong> Filiales directas en Reino Unido, EE. UU., Brasil, México, Países Nórdicos y Asia.</li>
+            <li><strong>Toma de decisiones centralizada:</strong> Las directrices financieras y de austeridad bajan desde el Directorio (familia Guilisasti) con margen limitado de ajuste local.</li>
+            <li><strong>Distribución de cargas:</strong> Mayor presión de eficiencia sobre viñedos, bodegas y equipos comerciales para compensar los dólares perdidos.</li>
+            <li><strong>Participación operativa:</strong> Aunque existen Comités Paritarios y canales internos, falta mayor escucha ascendente frente a los recortes presupuestales.</li>
           </ul>
         </div>
 
         <div class="data-card">
-          <h3>Composición de la Plantilla Laboral</h3>
+          <h3>C. Factores del Entorno</h3>
           <ul>
-            <li><strong>Plantilla Permanente (~3,500+ empleados):</strong> Agrónomos, enólogos, operarios de bodega, personal de supply chain y fuerza comercial en filiales.</li>
-            <li><strong>Plantilla Temporal:</strong> Incorporación masiva de trabajadores agrícolas durante la cosecha (febrero a mayo en hemisferio sur), exigiendo reclutamiento rápido e inducción en seguridad.</li>
+            <li><strong>Fortalecimiento del peso chileno:</strong> Factor económico externo incontrolable que reduce los dólares efectivos obtenidos por exportación (-7.7 % utilidad).</li>
+            <li><strong>Competencia internacional:</strong> Rivales vitivinícolas de países con monedas más débiles presionan los precios globales y obligan a recalibrar costos laborales.</li>
           </ul>
         </div>
+      </div>
+
+      <h3 class="sub-title b1-accent">Diagnóstico General: Causas, Consecuencias y Competitividad</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="th-b1">Dimensión del Diagnóstico</th>
+              <th class="th-b1">Hallazgos en Viña Concha y Toro S.A.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>3 Causas Principales</strong></td>
+              <td>1) Fortalecimiento cambiario del peso chileno que merma los ingresos en dólares (-7.7 % utilidad).<br>2) Políticas internas de contención de costos y congelamiento de bonos variables.<br>3) Comunicación descendente rígida que traslada la presión financiera directamente a la operación.</td>
+            </tr>
+            <tr>
+              <td><strong>3 Consecuencias en Trabajadores</strong></td>
+              <td>1) Estrés y fatiga operativa por metas de mayor productividad con plantillas ajustadas.<br>2) Desmotivación por ruptura de la expectativa de recompensa (Vroom) y temor por estabilidad (Maslow).<br>3) Fricción sindical durante las negociaciones colectivas (ej. sindicatos en Pirque).</td>
+            </tr>
+            <tr>
+              <td><strong>3 Consecuencias en la Organización</strong></td>
+              <td>1) Riesgo de rotación y fuga de talento técnico clave hacia otras viñas o industrias.<br>2) Caída en la productividad por hora efectiva debido al desgaste del clima laboral.<br>3) Mayor conflictividad en contratos colectivos y paros legales si no se negocia con transparencia.</td>
+            </tr>
+            <tr>
+              <td><strong>2 Repercusiones Competitivas</strong></td>
+              <td>1) Pérdida de margen frente a exportadores de Australia, Argentina o España en mercados globales.<br>2) Riesgo de retrasos logísticos o fallas de calidad en etiquetas insignia si se debilita la retención operativa.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="org-box">
-        <h3 style="text-align:center; font-size:0.98rem; margin-bottom:0.7rem;">Organigrama Ejecutivo (Casa Matriz Chile)</h3>
+        <h3 style="text-align:center; font-size:0.98rem; margin-bottom:0.7rem;">Estructura Directiva desde donde se Gestiona el Ajuste (Casa Matriz Chile)</h3>
         <div class="org-top">
           <div class="org-node"><strong>Junta de Accionistas y Directorio</strong> · Presidente: Rafael Guilisasti</div>
           <div class="org-node ceo"><strong>Gerencia General (CEO): Eduardo Guilisasti</strong></div>
@@ -690,207 +849,163 @@
       </div>
     </section>
 
-    <!-- BLOQUE 2 (AZUL COBALTO - CLAUDIA) -->
+    <!-- BLOQUE 2 (AZUL ÍNDIGO - OBJETIVOS, MASLOW, TEORÍA X/Y Y ENFOQUE/MODELO) -->
     <section class="topic-block" data-block="b2">
       <div class="block-header">
         <div class="block-num b2-bg">02</div>
-        <h2>Enfoque de Gestión Internacional (EPRG) y Adaptación Cultural</h2>
+        <h2>Objetivos, Contraste Motivacional (Maslow y Teoría X/Y) y Marco de Gestión</h2>
       </div>
 
       <div class="ps-strip">
         <div class="ps-box p">
-          <strong class="lbl-p">Problema Cultural</strong>
-          Tratar al personal mexicano con el estilo formal, directo y rígido de la casa matriz chilena provoca fricción interna, desconexión con el liderazgo y alta rotación en ventas.
+          <strong class="lbl-p">Problema de Dirección y Necesidades</strong>
+          Ante la caída del 7.7 % en la utilidad, las decisiones financieras chocan con la jerarquía de necesidades de <strong>Maslow</strong> y empujan el liderazgo hacia el control rígido de la <strong>Teoría X</strong>.
         </div>
         <div class="ps-box s">
-          <strong class="lbl-s">Solución de Talento</strong>
-          Aplicar un <strong>Enfoque Transnacional</strong>: estándar geocéntrico (expatriados chilenos) en enología, pero gestión policéntrica (contratación y liderazgo local) en México.
-        </div>
-      </div>
-
-      <div class="memory-strip">
-        <div class="mem-item mem-b2">
-          <div class="mem-val">Modelo Transnacional</div>
-          <div class="mem-lbl">Híbrido: Geocéntrico en enología + Policéntrico en filiales comerciales</div>
-        </div>
-        <div class="mem-item mem-b2">
-          <div class="mem-val">PCNs (Expatriados)</div>
-          <div class="mem-lbl">Enólogos y agrónomos chilenos enviados para estandarizar calidad</div>
-        </div>
-        <div class="mem-item mem-b2">
-          <div class="mem-val">HCNs (Talento Local)</div>
-          <div class="mem-lbl">Personal mexicano en ventas, aduanas y administración</div>
+          <strong class="lbl-s">Solución Teórica y Metodológica</strong>
+          Estabilizar la base de seguridad (<strong>Maslow</strong>), consolidar el liderazgo participativo (<strong>Teoría Y</strong>) y sustentar la intervención en la <strong>Teoría Contingente</strong> y el <strong>Modelo Antropocéntrico</strong>.
         </div>
       </div>
 
       <div class="grid-2">
         <div class="data-card">
-          <h3>1. Estándar Geocéntrico (Áreas Técnicas y Enología)</h3>
-          <ul>
-            <li><strong>Criterio de Selección:</strong> Se prioriza la capacidad técnica global para garantizar que el perfil sensorial del vino sea consistente en Chile, Argentina y EE. UU.</li>
-            <li><strong>Movilidad Internacional:</strong> Asignaciones temporales (1 a 3 años) de enólogos y especialistas de calidad desde Chile hacia bodegas filiales.</li>
-            <li><strong>Inducción Intercultural:</strong> Preparación previa al traslado para evitar choque cultural del colaborador y su familia.</li>
-          </ul>
+          <h3>Objetivo General del Proyecto</h3>
+          <p>
+            Diagnosticar el impacto organizacional y motivacional que la contracción del <strong>7.7 % en la utilidad</strong> (por fortalecimiento del peso chileno) genera en Viña Concha y Toro S.A., articulando la <strong>Teoría de Vroom</strong>, la <strong>Pirámide de Maslow</strong> y la <strong>Teoría X/Y</strong> bajo un enfoque contingente y antropocéntrico para sostener la productividad y el clima laboral.
+          </p>
         </div>
 
         <div class="data-card">
-          <h3>2. Enfoque Policéntrico (Filiales Comerciales como México)</h3>
+          <h3>Objetivos Específicos</h3>
           <ul>
-            <li><strong>Contratación Local:</strong> Ejecutivos comerciales, trade marketing y logística aduanera son contratados en México por su dominio del canal autoservicio, HORECA y regulación sanitaria.</li>
-            <li><strong>Autonomía Operativa:</strong> Gestión de Personas adapta beneficios, comunicación y estilos de supervisión a la idiosincrasia local.</li>
+            <li><strong>Analizar los choques motivacionales:</strong> Explicar cómo la restricción presupuestal afecta la seguridad base (Maslow), el estilo de supervisión (Teoría X/Y) y la expectativa de incentivo (Vroom).</li>
+            <li><strong>Diferenciar causas y efectos:</strong> Separar el detonante cambiario externo de sus consecuencias internas en cargas de trabajo, capacitación y relación sindical.</li>
+            <li><strong>Fundamentar el enfoque y modelo:</strong> Justificar la aplicación de la <em>Teoría Contingente</em> y el <em>Modelo Antropocéntrico</em>.</li>
           </ul>
         </div>
       </div>
 
-      <h3 class="sub-title b2-accent">Diferencias Culturales en la Gestión Diaria (Chile vs. México)</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="th-b2">Variable Cultural</th>
-              <th class="th-b2">Entorno Laboral en Chile</th>
-              <th class="th-b2">Entorno Laboral en México</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Estilo de Comunicación</strong></td>
-              <td>Directa, formal y respaldada en procedimientos escritos y actas.</td>
-              <td>Relacional y diplomática; se cuida la forma interpersonal al dar retroalimentación.</td>
-            </tr>
-            <tr>
-              <td><strong>Manejo de Horarios</strong></td>
-              <td>Jornada continua estricta con cumplimiento puntual de entrada y salida.</td>
-              <td>Flexibilidad operativa ante traslados urbanos y cierres comerciales, basada en confianza con el líder.</td>
-            </tr>
-            <tr>
-              <td><strong>Factores de Motivación</strong></td>
-              <td>Estabilidad contractual, seguros complementarios, becas y claridad en metas individuales.</td>
-              <td>Sentido de pertenencia grupal, reconocimiento público, cercanía del jefe inmediato y convivencia en fechas tradicionales.</td>
-            </tr>
-          </tbody>
-        </table>
+      <h3 class="sub-title b2-accent">Análisis de Choque: Pirámide de Maslow y Teoría X y Y (McGregor)</h3>
+      <div class="grid-2">
+        <div class="data-card">
+          <h3>1. Pirámide de Maslow (Jerarquía de Necesidades)</h3>
+          <p>
+            Establece que las personas deben satisfacer sus necesidades base (<strong>fisiológicas y de seguridad</strong>) antes de responder a estímulos superiores (<strong>afiliación, estima y autorrealización</strong>).
+          </p>
+          <div class="clash-tag">
+            <strong>Dónde choca:</strong> El congelamiento salarial y de bonos por el -7.7 % amenaza la <strong>seguridad económica</strong> del trabajador frente al alza de costos en Chile; sin embargo, la dirección intenta motivarlo con metas de excelencia y cultura corporativa (escalones superiores), generando resistencia sindical.
+          </div>
+        </div>
+
+        <div class="data-card">
+          <h3>2. Teoría X y Teoría Y (Douglas McGregor)</h3>
+          <p>
+            Contrapone dos estilos de dirección: la <strong>Teoría X</strong> (control estricto, desconfianza y supervisión rígida bajo presión) frente a la <strong>Teoría Y</strong> (confianza en la autonomía, creatividad y compromiso del personal).
+          </p>
+          <div class="clash-tag">
+            <strong>Dónde choca:</strong> Concha y Toro capacita a su gente bajo visión <em>Teoría Y</em> (233,948 horas), pero la urgencia de recuperar el 7.7 % de utilidad empuja a las jefaturas a operar bajo <em>Teoría X</em> (recortes y exigencia unilateral), frenando la iniciativa operativa.
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-title b2-accent">4. Selección del Enfoque Teórico: Teoría Contingente (5 Puntos Clave)</h3>
+      <div class="data-card" style="margin-bottom:1.1rem;">
+        <ol>
+          <li><strong>¿En qué consiste?</strong> Sostiene que no existe una única forma óptima de organizar o dirigir; la gestión del talento humano debe adaptarse dinámicamente a las condiciones del entorno externo y interno.</li>
+          <li><strong>Principales características:</strong> Flexibilidad estructural, orientación a resultados situacionales, diagnóstico continuo del entorno (económico y de mercado) y ajuste de incentivos según el contexto.</li>
+          <li><strong>¿Por qué es adecuada para la empresa?</strong> Porque el problema de Concha y Toro nace de una variable externa incontrolable (el tipo de cambio y el -7.7 % de utilidad), lo que exige adaptar presupuestos y metas por área sin rigidez burocrática.</li>
+          <li><strong>¿Cómo ayuda a comprender y solucionar la problemática?</strong> Explica que la fricción laboral surge por mantener esquemas rígidos ante un choque cambiario, y permite rediseñar bonos vinculados a eficiencia controlable (cero mermas y calidad) para reparar la ecuación de <em>Vroom</em>.</li>
+          <li><strong>¿Qué aspectos organizacionales deben fortalecerse?</strong> Descentralizar decisiones operativas hacia mandos medios, agilizar la comunicación ascendente y flexibilizar las metas comerciales según el margen de cada segmento.</li>
+        </ol>
+      </div>
+
+      <h3 class="sub-title b2-accent">5. Selección del Modelo de Gestión: Modelo Antropocéntrico (5 Puntos Clave)</h3>
+      <div class="data-card">
+        <ol>
+          <li><strong>Características principales:</strong> Coloca el desarrollo, el conocimiento, la autonomía y el bienestar integral del colaborador como el motor central de la competitividad empresarial.</li>
+          <li><strong>Ventajas de implementarlo en la viña:</strong> Cuando la austeridad financiera impide aumentos salariales generalizados, permite retener y motivar al personal mediante capacitación técnica, seguridad laboral y salario emocional (cubriendo <em>Maslow</em>).</li>
+          <li><strong>Limitaciones o dificultades potenciales:</strong> Requiere tiempo de maduración cultural, capacitación a supervisores acostumbrados al mando vertical (<em>Teoría X</em>) y acuerdos transparentes con los sindicatos para evitar suspicacias.</li>
+          <li><strong>¿Cómo contribuye a mejorar la problemática?</strong> Transforma la presión por ahorrar costos en participación activa del trabajador para eliminar desperdicios y mejorar procesos en viñedos y bodegas (<em>Teoría Y</em>).</li>
+          <li><strong>Cambios en la manera de dirigir, organizar y desarrollar al personal:</strong> Transitar de la supervisión punitiva hacia un liderazgo facilitador, organizar equipos polivalentes por proceso y focalizar la capacitación en herramientas técnicas y digitales de alto impacto.</li>
+        </ol>
       </div>
     </section>
 
-    <!-- BLOQUE 3 (AZUL CERCETA - MIREYA) -->
+    <!-- BLOQUE 3 (AZUL PIZARRA - SEGMENTOS Y DESEMPEÑO) -->
     <section class="topic-block" data-block="b3">
       <div class="block-header">
         <div class="block-num b3-bg">03</div>
-        <h2>Marco Laboral Comparado: Jornadas, Horas Extra y Festivos (Chile vs. México)</h2>
+        <h2>Segmentos de Portafolio, Desempeño 360° y Cultura Sustentable</h2>
       </div>
 
       <div class="ps-strip">
         <div class="ps-box p">
-          <strong class="lbl-p">Problema Legal y de Turnos</strong>
-          Programar nóminas, horas extra y descansos en México con parámetros de Chile genera demandas laborales (por horas triples), ausentismo en fechas tradicionales y promotores detenidos en Ley Seca.
+          <strong class="lbl-p">Problema por Segmento de Mercado</strong>
+          El fortalecimiento del peso chileno castiga los márgenes de los vinos masivos mucho más que los de alta gama; aplicar un liderazgo único genera choques entre presión <strong>Teoría X</strong> y autonomía <strong>Teoría Y</strong>.
         </div>
         <div class="ps-box s">
-          <strong class="lbl-s">Solución Normativa</strong>
-          Separar el calendario y la nómina por país: 48 h y horas extra al 200%/300% bajo LFT en México, flexibilidad en fechas tradicionales y reasignación de promotores en fines de semana electorales.
+          <strong class="lbl-s">Solución Segmentada de Talento</strong>
+          Diferenciar metas y estilos de dirección mediante <strong>Evaluación 360°</strong>: equilibrar la exigencia operativa en segmentos masivos con desarrollo <strong>Teoría Y</strong> y estima (<strong>Maslow</strong>) en vinos <em>Premium / Super Premium</em>.
         </div>
       </div>
 
       <div class="memory-strip">
         <div class="mem-item mem-b3">
-          <div class="mem-val">42 hrs vs. 48 hrs</div>
-          <div class="mem-lbl">Jornada semanal: Chile (L-V) frente a México (L-S, LFT)</div>
+          <div class="mem-val">Segmento Masivo</div>
+          <div class="mem-lbl">Frontera / Sunrise: alta presión cambiaria; riesgo de sesgo Teoría X</div>
         </div>
         <div class="mem-item mem-b3">
-          <div class="mem-val">150% vs. 200%/300%</div>
-          <div class="mem-lbl">Pago de horas extra: recargo único en Chile vs. dobles/triples en México</div>
+          <div class="mem-val">Segmento Premium</div>
+          <div class="mem-lbl">Casillero del Diablo / Marques / Don Melchor: sostienen rentabilidad</div>
         </div>
         <div class="mem-item mem-b3">
-          <div class="mem-val">2 días vs. 2 semanas</div>
-          <div class="mem-lbl">Impacto de Semana Santa en feriados oficiales vs. dinámica social</div>
-        </div>
-        <div class="mem-item mem-b3">
-          <div class="mem-val">Ley Seca</div>
-          <div class="mem-lbl">Derogada en Chile vs. obligatoria en elecciones en México</div>
+          <div class="mem-val">Evaluación 360°</div>
+          <div class="mem-lbl">Mide resultados por segmento + liderazgo empático en mandos medios</div>
         </div>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="th-b3">Aspecto Legal / Calendario</th>
-              <th class="th-b3">Legislación y Práctica en Chile</th>
-              <th class="th-b3">Legislación y Práctica en México (LFT)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Jornada Laboral Semanal</strong></td>
-              <td><strong>42 horas semanales</strong> distribuidas de lunes a viernes (proceso legal de reducción gradual).</td>
-              <td><strong>48 horas semanales</strong> (esquema ordinario de lunes a sábado conforme a la Ley Federal del Trabajo).</td>
-            </tr>
-            <tr>
-              <td><strong>Pago de Horas Extra</strong></td>
-              <td>Recargo legal del <strong>150%</strong> (50% adicional sobre el valor de la hora ordinaria).</td>
-              <td>Primeras 9 horas semanales al <strong>200%</strong> (dobles); a partir de la décima hora al <strong>300%</strong> (triples).</td>
-            </tr>
-            <tr>
-              <td><strong>Días Festivos Oficiales</strong></td>
-              <td>
-                • 1 de enero (Año Nuevo)<br>
-                • 1 de mayo (Día del Trabajo)<br>
-                • <strong>18 de septiembre</strong> (Independencia Nacional)<br>
-                • <strong>19 de septiembre</strong> (Glorias del Ejército)<br>
-                • 25 de diciembre (Navidad)
-              </td>
-              <td>
-                • 1 de enero (Año Nuevo)<br>
-                • Primer lunes de febrero (Día de la Constitución)<br>
-                • Tercer lunes de marzo (Natalicio de Benito Juárez)<br>
-                • 1 de mayo (Día del Trabajo)<br>
-                • <strong>16 de septiembre</strong> (Independencia)<br>
-                • Tercer lunes de noviembre (Conmemoración 20 de nov.)<br>
-                • 25 de diciembre (Navidad)<br>
-                • <strong>1 de octubre</strong> cada 6 años (transmisión del Poder Ejecutivo Federal) y días electorales oficiales.
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Semana Santa y Fechas Tradicionales</strong></td>
-              <td>
-                • <strong>Semana Santa: 2 días</strong> feriados oficiales (Viernes y Sábado Santo).<br>
-                • <strong>4 de septiembre:</strong> Día Nacional del Vino.
-              </td>
-              <td>
-                • <strong>Semana Santa:</strong> Periodo cultural/escolar de hasta <strong>2 semanas</strong>.<br>
-                • <strong>Fechas tradicionales no oficiales:</strong> 5 de mayo, <strong>10 de mayo</strong>, <strong>2 de noviembre</strong> y <strong>12 de diciembre</strong> (laborables por ley, pero con alta demanda de permisos o medias jornadas).
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Ley Seca</strong></td>
-              <td><strong>No existe</strong> (fue derogada); operación comercial continua en jornadas electorales.</td>
-              <td><strong>Obligatoria</strong> sábado y domingo de elecciones; obliga a RR.HH. a reasignar turnos de promotores y entregas.</td>
-            </tr>
-            <tr>
-              <td><strong>Temporadas Pico</strong></td>
-              <td><strong>Febrero a mayo</strong> (vendimia), <strong>septiembre</strong> (Fiestas Patrias) y <strong>diciembre</strong>.</td>
-              <td><strong>Noviembre y diciembre</strong> (Buen Fin, posadas y Navidad), 10 de mayo y septiembre.</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="grid-3">
+        <div class="data-card">
+          <h3>1. Choque Teórico por Segmento</h3>
+          <ul>
+            <li><strong>Vinos Varietales / Masivos:</strong> Al tener márgenes muy estrechos tras la caída del 7.7 %, los equipos sufren supervisión rígida (<strong>Teoría X</strong>) y ven peligrar sus comisiones (<strong>Vroom</strong>).</li>
+            <li><strong>Vinos Premium e Íconos:</strong> Sostienen la utilidad de la compañía; requieren liderazgo <strong>Teoría Y</strong>, alta especialización comercial y reconocimiento profesional (escalón de <strong>estima en Maslow</strong>).</li>
+          </ul>
+        </div>
+
+        <div class="data-card">
+          <h3>2. Gestión del Desempeño 360°</h3>
+          <ul>
+            <li><strong>Evaluación Multifuente:</strong> Retroalimentación de jefe directo, pares, colaboradores y autoevaluación para detectar a tiempo si un mando medio cae en sobrecarga abusiva.</li>
+            <li><strong>Claridad de Expectativas (Vroom):</strong> Define métricas realistas por categoría de vino para que el trabajador sepa exactamente cómo su desempeño impacta su evaluación.</li>
+          </ul>
+        </div>
+
+        <div class="data-card">
+          <h3>3. Cultura Sustentable (Empresa B)</h3>
+          <ul>
+            <li><strong>Afiliación y Autorrealización (Maslow):</strong> Integrar metas de gestión hídrica, huella de carbono y cero accidentes fortalece el orgullo de pertenencia en todos los segmentos.</li>
+            <li><strong>Cohesión Interna:</strong> Canales corporativos que alinean el propósito sustentable con la eficiencia operativa.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- BLOQUE 4 (AZUL ÍNDIGO - ALONDRA) -->
+    <!-- BLOQUE 4 (AZUL CERCETA - METROLOGÍA Y CAPACITACIÓN) -->
     <section class="topic-block" data-block="b4">
       <div class="block-header">
         <div class="block-num b4-bg">04</div>
-        <h2>Capacitación Corporativa (Chile vs. México) y Formación Aduanera</h2>
+        <h2>Metrología, Precisión Operativa y Capacitación Técnica</h2>
       </div>
 
       <div class="ps-strip">
         <div class="ps-box p">
-          <strong class="lbl-p">Problema de Competencias y Cumplimiento</strong>
-          Sin formación técnica aduanera local, los embarques quedan retenidos en aduana (por marbetes SAT, NOM-142 o grados de alcohol); además, México exige registro legal de capacitación (DC-3) ante la STPS.
+          <strong class="lbl-p">Problema Técnico y de Expectativa</strong>
+          Con un margen reducido en 7.7 %, cualquier error de medición en bodega o embotellado provoca pérdidas de lote; además, sin herramientas calibradas ni capacitación, cae la <strong>Expectativa de Vroom</strong> (el operario siente que no puede lograr la meta).
         </div>
         <div class="ps-box s">
-          <strong class="lbl-s">Solución Formativa</strong>
-          Plan corporativo de <strong>233,948 horas (2025)</strong> en IA, Power BI y liderazgo 360°, complementado en México con cumplimiento del <strong>Art. 153-A LFT</strong> y certificación aduanera por mercado destino.
+          <strong class="lbl-s">Solución Metrológica y Formativa</strong>
+          Garantizar calibración exacta en cada etapa productiva respaldado por las <strong>233,948 horas de capacitación</strong> (77 % de cobertura sobre 2,430 colaboradores), fortaleciendo la competencia técnica (<strong>Teoría Y</strong> y <strong>Maslow</strong>).
         </div>
       </div>
 
@@ -901,147 +1016,139 @@
         </div>
         <div class="mem-item mem-b4">
           <div class="mem-val">2,430</div>
-          <div class="mem-lbl">Trabajadores capacitados a nivel corporativo</div>
+          <div class="mem-lbl">Trabajadores capacitados con 77 % de cobertura corporativa</div>
         </div>
         <div class="mem-item mem-b4">
-          <div class="mem-val">77%</div>
-          <div class="mem-lbl">Cobertura corporativa de capacitación</div>
+          <div class="mem-val">Expectativa Vroom</div>
+          <div class="mem-lbl">Equipos calibrados = certeza técnica de poder cumplir la meta</div>
         </div>
         <div class="mem-item mem-b4">
-          <div class="mem-val">Art. 153-A LFT</div>
-          <div class="mem-lbl">Obligación legal de capacitación y constancias DC-3 en México</div>
+          <div class="mem-val">Analítica &amp; IA</div>
+          <div class="mem-lbl">Formación en IA, Power BI, Python y SQL para control de procesos</div>
         </div>
       </div>
 
-      <h3 class="sub-title b4-accent">Comparativa de Capacitación: Viña Concha y Toro vs. México</h3>
+      <h3 class="sub-title b4-accent">Puntos Críticos de Metrología y Rol del Personal Capacitado</h3>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.65rem;">
+        La precisión metrológica protege directamente la utilidad de la viña evitando desperdicios de materia prima y rechazos en destino. Selecciona cada etapa para ver el control técnico requerido:
+      </p>
+
+      <div class="customs-tabs">
+        <button class="c-tab active" data-market="vinedo">1. Viñedo y Vendimia</button>
+        <button class="c-tab" data-market="bodega">2. Fermentación y Bodega</button>
+        <button class="c-tab" data-market="envasado">3. Embotellado y Volúmenes</button>
+        <button class="c-tab" data-market="export">4. Certificación Enológica</button>
+      </div>
+
+      <div class="customs-panel" id="customs-content">
+        <strong>1. Viñedo y Vendimia (Medición de Madurez):</strong>
+        <ul>
+          <li>Calibración periódica de <strong>refractómetros</strong> para medir con exactitud los <strong>grados Brix</strong> (concentración de azúcar) y definir el momento óptimo de cosecha.</li>
+          <li>Control metrológico de básculas de recepción en planta para evitar desviaciones en el pesaje de uva y liquidación a productores.</li>
+        </ul>
+      </div>
+
+      <h3 class="sub-title b4-accent">Pilares de Capacitación Corporativa que Sostienen la Teoría Y</h3>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th class="th-b4">Aspecto</th>
-              <th class="th-b4">Concha y Toro (Estándar Corporativo Chile)</th>
-              <th class="th-b4">Marco y Práctica General en México</th>
+              <th class="th-b4">Línea Formativa</th>
+              <th class="th-b4">Impacto Técnico y Motivacional en Viña Concha y Toro S.A.</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Inducción</strong></td>
-              <td>Ética, cumplimiento normativo, seguridad y conocimientos base del negocio vitivinícola.</td>
-              <td>Obligación legal (<strong>Art. 153-A LFT</strong>); cubre políticas internas, funciones del puesto y seguridad.</td>
+              <td><strong>Especialización Técnica y Metrológica</strong></td>
+              <td>Entrenamiento continuo en viticultura, enología, calibración de laboratorio e inocuidad; eleva la <strong>Expectativa de Vroom</strong> y la confianza profesional (<strong>Maslow</strong>).</td>
             </tr>
             <tr>
-              <td><strong>Formación Técnica</strong></td>
-              <td>Especialización en viticultura, enología, operaciones industriales y calidad.</td>
-              <td>Capacitación operativa, logística, ventas consultivas y normativa sanitaria local.</td>
+              <td><strong>Transformación Digital y Datos</strong></td>
+              <td>Programas en <strong>Inteligencia Artificial, Power BI, Python y SQL</strong> que permiten a los equipos detectar desviaciones en tiempo real con autonomía (<strong>Teoría Y</strong>).</td>
             </tr>
             <tr>
-              <td><strong>Capacitación Digital</strong></td>
-              <td>Programas corporativos en <strong>Inteligencia Artificial, Power BI, Python, SQL</strong> y plataformas digitales.</td>
-              <td>Herramientas comerciales, análisis de punto de venta y software según recursos de la filial.</td>
-            </tr>
-            <tr>
-              <td><strong>Liderazgo y Becas</strong></td>
-              <td>Certificaciones, <strong>evaluaciones 360°</strong>, coaching ejecutivo, becas de estudio y rutas en plataformas educativas.</td>
-              <td>Cursos de supervisión y gestión de equipos; becas sujetas a prestaciones superiores de cada centro.</td>
-            </tr>
-            <tr>
-              <td><strong>Seguimiento</strong></td>
-              <td>Publicación de indicadores de horas (233,948) y cobertura (77%) en Informe de Impactos 2025.</td>
-              <td>Resguardo documental legal y emisión de constancias <strong>DC-3</strong> ante la STPS.</td>
+              <td><strong>Liderazgo y Becas de Estudio</strong></td>
+              <td>Coaching ejecutivo, rutas formativas digitales y becas para potenciar la autorrealización y retención del talento clave.</td>
             </tr>
           </tbody>
         </table>
       </div>
-
-      <h3 class="sub-title b4-accent">Competencias Aduaneras y Documentales por Mercado de Exportación</h3>
-      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.65rem;">
-        <strong>Base documental obligatoria en todo embarque:</strong> Factura comercial, Packing List, Certificado de Origen, Documento de Transporte (Bill of Lading, Air Waybill o Carta Porte) y Boletín de Análisis Enológico (agregando <strong>Certificado de Graduación Alcohólica</strong> si supera los <strong>14° de alcohol</strong>). Selecciona el destino para ver requisitos específicos:
-      </p>
-
-      <div class="customs-tabs">
-        <button class="c-tab active" data-market="mx">México</button>
-        <button class="c-tab" data-market="cl">Chile (Salida)</button>
-        <button class="c-tab" data-market="us">EE. UU. y Canadá</button>
-        <button class="c-tab" data-market="eu">Reino Unido y Nórdicos</button>
-        <button class="c-tab" data-market="asia">Asia y Sudamérica</button>
-      </div>
-
-      <div class="customs-panel" id="customs-content">
-        <strong>México (TLC Chile–México, Alianza del Pacífico, Ley Aduanera, LIGIE y Ley del IEPS):</strong>
-        <ul>
-          <li>Inscripción en <strong>Padrón de Importadores</strong> y Certificado de Libre Venta.</li>
-          <li>Cumplimiento de <strong>NOM-142-SSA1/SCFI</strong> y <strong>NOM-030</strong>: etiquetado sanitario en español y leyenda de abuso en el consumo.</li>
-          <li>Adhesión obligatoria del <strong>marbete fiscal del SAT</strong>.</li>
-        </ul>
-      </div>
     </section>
 
-    <!-- BLOQUE 5 (AZUL PIZARRA - VIKTORIA) -->
+    <!-- BLOQUE 5 (AZUL COBALTO - ÉTICA, PRESUPUESTO Y CONCLUSIÓN) -->
     <section class="topic-block" data-block="b5">
       <div class="block-header">
         <div class="block-num b5-bg">05</div>
-        <h2>Evaluación del Desempeño, Cultura Sustentable y Control de Mermas</h2>
+        <h2>Ética Corporativa, Reasignación Presupuestal y Conclusión del Segundo Avance</h2>
       </div>
 
       <div class="ps-strip">
         <div class="ps-box p">
-          <strong class="lbl-p">Problema de Control y Cohesión</strong>
-          Sin estándares éticos ni evaluación homogénea, las filiales operan desconectadas y el manejo informal de botellas dañadas en planta genera riesgos fiscales y de calidad.
+          <strong class="lbl-p">Problema Ético y Presupuestal</strong>
+          Recortar presupuestos de personal sin transparencia destruye la base de seguridad de <strong>Maslow</strong>, rompe la confianza en las recompensas (<strong>Vroom</strong>) y abre riesgos de manejo informal de mermas o conflictos sindicales.
         </div>
         <div class="ps-box s">
-          <strong class="lbl-s">Solución de Gobierno y Cultura</strong>
-          Evaluación <strong>360°</strong> con metas sustentables de <strong>Empresa B</strong>, y protocolo tributario estricto ante el <strong>SII</strong> (destrucción bajo acta notarial vs. venta interna controlada).
+          <strong class="lbl-s">Solución Ética y Financiera</strong>
+          Proteger el presupuesto de capacitación y seguridad laboral, negociar con transparencia con los sindicatos (reconstruyendo la <strong>instrumentalidad de Vroom</strong>) y cumplir el control notarial ante el <strong>SII</strong>.
         </div>
       </div>
 
       <div class="memory-strip">
         <div class="mem-item mem-b5">
-          <div class="mem-val">Evaluación 360°</div>
-          <div class="mem-lbl">Medición de resultados + liderazgo intercultural en mandos medios</div>
+          <div class="mem-val">Base Maslow</div>
+          <div class="mem-lbl">Presupuesto blindado en estabilidad salarial, salud y seguridad</div>
         </div>
         <div class="mem-item mem-b5">
-          <div class="mem-val">Estándar Empresa B</div>
-          <div class="mem-lbl">KPIs ambientales y de seguridad integrados al desempeño laboral</div>
+          <div class="mem-val">Diálogo Sindical</div>
+          <div class="mem-lbl">Transparencia financiera para reconstruir confianza (Vroom)</div>
         </div>
         <div class="mem-item mem-b5">
-          <div class="mem-val">Control SII Chile</div>
+          <div class="mem-val">Protocolo SII</div>
           <div class="mem-lbl">Destrucción bajo acta notarial vs. reproceso o venta interna controlada</div>
         </div>
       </div>
 
       <div class="grid-3">
         <div class="data-card">
-          <h3>1. Gestión del Desempeño 360°</h3>
+          <h3>1. Gestión Ética del Presupuesto de RR.HH.</h3>
           <ul>
-            <li><strong>Evaluación Multifuente:</strong> Retroalimentación de jefe directo, pares, colaboradores y autoevaluación.</li>
-            <li><strong>Competencias Globales:</strong> Se evalúa tanto el cumplimiento de objetivos operativos/comerciales como la capacidad de coordinación entre sedes de distintos países.</li>
-            <li><strong>Desarrollo y Sucesión:</strong> Identificación de talento clave en filiales para puestos de liderazgo regional.</li>
+            <li><strong>Protección de la base de Maslow:</strong> Se prioriza mantener la estabilidad contractual, seguros complementarios y capacitación técnica de alto retorno por encima de recortes lineales.</li>
+            <li><strong>Cero sobrecarga punitiva (No Teoría X):</strong> El ahorro de costos se logra mediante eficiencia metrológica y digital, sin vulnerar jornadas ni derechos adquiridos.</li>
           </ul>
         </div>
 
         <div class="data-card">
-          <h3>2. Cultura Organizacional y Sustentabilidad</h3>
+          <h3>2. Transparencia Laboral y Sindicatos</h3>
           <ul>
-            <li><strong>Alineación Empresa B:</strong> Los objetivos de gestión hídrica, reducción de huella de carbono y cero accidentes forman parte de las metas del personal.</li>
-            <li><strong>Cohesión Interna:</strong> Canales corporativos unificados que conectan áreas agrícolas, enológicas y comerciales.</li>
+            <li><strong>Reparar la Instrumentalidad (Vroom):</strong> Compartir con los sindicatos (como en Pirque) las cifras reales del impacto cambiario (-7.7 %) permite pactar bonos ligados a metas internas controlables (calidad y reducción de merma).</li>
+            <li><strong>Canales éticos activos:</strong> Uso de la Oficina de Cumplimiento y Comités Paritarios para reportar presiones indebidas sin represalias.</li>
           </ul>
         </div>
 
         <div class="data-card">
-          <h3>3. Ética y Control de Mermas en Planta (SII)</h3>
+          <h3>3. Integridad y Control Fiscal (SII Chile)</h3>
           <ul>
-            <li><strong>Prohibición de Regalos Informales:</strong> En Chile, ninguna botella puede regalarse libremente en planta por control de calidad y fiscalización del <strong>Servicio de Impuestos Internos (SII)</strong>.</li>
-            <li><strong>Destrucción bajo Acta Notarial:</strong> Botellas con fallas graves o contaminación se destruyen ante notario para acreditar rebaja tributaria.</li>
-            <li><strong>Reproceso o Venta Interna:</strong> Daños solo estéticos (etiqueta mal pegada o caja aplastada) pasan a re-etiquetado o a <strong>ventas internas controladas</strong> para empleados.</li>
+            <li><strong>Cero informalidad en mermas:</strong> Ninguna botella dañada puede regalarse libremente en planta por control de calidad y fiscalización del <strong>Servicio de Impuestos Internos (SII)</strong>.</li>
+            <li><strong>Trazabilidad notarial:</strong> Botellas con fallas graves se destruyen bajo <strong>acta notarial</strong> para acreditar rebaja tributaria; daños estéticos pasan a re-etiquetado o <strong>ventas internas controladas</strong> al personal.</li>
           </ul>
         </div>
+      </div>
+
+      <div class="synthesis-box">
+        <h3>6. Conclusión del Segundo Avance</h3>
+        <p>
+          El diagnóstico realizado en Viña Concha y Toro S.A. permitió descubrir que la problemática interna de presión laboral y tensión motivacional no nace de una ineficiencia operativa interna, sino de un choque macroeconómico externo: el fortalecimiento del peso chileno redujo el rendimiento en dólares de sus exportaciones y provocó una caída del <strong>7.7 % en la utilidad</strong>. Ante este escenario, la gestión del talento humano resulta indispensable para amortiguar la contención de costos sin destruir la motivación ni la calidad vitivinícola, evitando el triple choque detectado en la <strong>Teoría de Vroom</strong> (esfuerzo sin recompensa), la <strong>Pirámide de Maslow</strong> (amenaza a la seguridad económica) y la <strong>Teoría X/Y</strong> (tentación de supervisión punitiva).
+        </p>
+        <p>
+          La articulación de la <strong>Teoría Contingente</strong> y el <strong>Modelo Antropocéntrico</strong> responde directamente a estas necesidades organizacionales al flexibilizar las metas según la rentabilidad de cada segmento de vino, sostener la excelencia metrológica mediante las <strong>233,948 horas de capacitación</strong> y resguardar la ética presupuestal y sindical. Para la siguiente etapa del proyecto (Tercer Avance), se desarrollará la propuesta estratégica integral con líneas de acción específicas, diseño de incentivos variables por eficiencia controlable, cronograma de implementación, presupuesto asignado e indicadores clave de desempeño (KPIs).
+        </p>
       </div>
     </section>
 
   </main>
 
   <script>
-    // Filtro interactivo por color de integrante
+    // Filtro interactivo por color de sección
     const pills = document.querySelectorAll('.pill');
     const blocks = document.querySelectorAll('.topic-block');
 
@@ -1061,36 +1168,28 @@
       });
     });
 
-    // Pestañas aduaneras
-    const customsData = {
-      mx: `<strong>México (TLC Chile–México, Alianza del Pacífico, Ley Aduanera, LIGIE y Ley del IEPS):</strong>
-           <ul>
-             <li>Inscripción en <strong>Padrón de Importadores</strong> y Certificado de Libre Venta.</li>
-             <li>Cumplimiento de <strong>NOM-142-SSA1/SCFI</strong> y <strong>NOM-030</strong>: etiquetado sanitario en español y leyenda de abuso en el consumo.</li>
-             <li>Adhesión obligatoria del <strong>marbete fiscal del SAT</strong>.</li>
-           </ul>`,
-      cl: `<strong>Chile (Salida bajo Ley N.º 18.455 y Servicio Nacional de Aduanas):</strong>
-           <ul>
-             <li>Gestión ante el <strong>Servicio Nacional de Aduanas (SNA)</strong>, clasificación arancelaria y agente aduanal.</li>
-             <li>Inscripción en registro de bebidas alcohólicas del <strong>SAG</strong> y Certificado de Destinación Aduanera (CDA).</li>
-             <li>Informe de inspección agropecuaria, denominación de origen y boletín de análisis enológico (+ certificado de graduación si supera 14°).</li>
-           </ul>`,
-      us: `<strong>Estados Unidos y Canadá:</strong>
-           <ul>
-             <li><strong>EE. UU.:</strong> Registro de bodega ante <strong>FDA</strong>, notificación previa (<em>Prior Notice</em>), aprobación de etiqueta (<strong>COLA</strong>) y permiso federal de importador.</li>
-             <li><strong>Canadá:</strong> Autorización provincial (monopolios), certificado de análisis y etiquetado bilingüe (inglés/francés).</li>
-           </ul>`,
-      eu: `<strong>Reino Unido y Países Nórdicos:</strong>
-           <ul>
-             <li><strong>Reino Unido:</strong> Documento oficial <strong>VI-1</strong>, registro fiscal ante <strong>HMRC</strong> y etiqueta con nombre y dirección del importador británico.</li>
-             <li><strong>Países Nórdicos:</strong> Sistemas de monopolio estatal, normativa UE/EEE (etiquetado nutricional/ingredientes) y registro local de reciclaje de envases.</li>
-           </ul>`,
-      asia: `<strong>Asia y Sudamérica:</strong>
-           <ul>
-             <li><strong>China (Shanghái):</strong> Registro <strong>GACC</strong> del fabricante, etiqueta en chino simplificado y certificado sanitario/libre venta.</li>
-             <li><strong>Japón y Singapur:</strong> Notificación sanitaria ante Ministerio de Salud (Japón) y licencia ante <em>Singapore Food Agency</em> (Singapur).</li>
-             <li><strong>Brasil y Argentina:</strong> Licencia previa en <strong>SISCOMEX</strong> (Brasil); inscripción, certificado de libre circulación y contraetiqueta aprobada por el <strong>INV</strong> (Argentina).</li>
-           </ul>`
+    // Pestañas interactivas de Metrología
+    const metrologyData = {
+      vinedo: `<strong>1. Viñedo y Vendimia (Medición de Madurez):</strong>
+               <ul>
+                 <li>Calibración periódica de <strong>refractómetros</strong> para medir con exactitud los <strong>grados Brix</strong> (concentración de azúcar) y definir el momento óptimo de cosecha.</li>
+                 <li>Control metrológico de básculas de recepción en planta para evitar desviaciones en el pesaje de uva y liquidación a productores.</li>
+               </ul>`,
+      bodega: `<strong>2. Fermentación y Bodega (Control Enológico):</strong>
+               <ul>
+                 <li>Monitoreo calibrado de <strong>temperatura, densidad y pH</strong> en cubas de acero inoxidable y barricas para evitar desviaciones microbiológicas.</li>
+                 <li>Dosificación exacta de insumos enológicos y sulfitos mediante instrumentos certificados, evitando pérdidas de lote en un entorno de márgenes ajustados.</li>
+               </ul>`,
+      envasado: `<strong>3. Embotellado y Volúmenes (Control de Llenado):</strong>
+                 <ul>
+                   <li>Verificación metrológica de llenadoras rotativas para garantizar el volumen nominal exacto (ej. 750 ml) sin sobrellenado que regale producto ni subllenado sancionable.</li>
+                   <li>Control de torque en tapones, presión de corchado y sensores ópticos de etiquetado para minimizar reprocesos.</li>
+                 </ul>`,
+      export: `<strong>4. Certificación Enológica y Trazabilidad:</strong>
+               <ul>
+                 <li>Emisión del <strong>Boletín de Análisis Enológico</strong> (acidez volátil, grado alcohólico, azúcares reductores) y Certificado de Graduación Alcohólica cuando supera los 14°.</li>
+                 <li>Trazabilidad por lote ante el <strong>SAG</strong> y auditorías internacionales para evitar retenciones en puertos de destino.</li>
+               </ul>`
     };
 
     const cTabs = document.querySelectorAll('.c-tab');
@@ -1100,7 +1199,7 @@
       tab.addEventListener('click', () => {
         cTabs.forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
-        cPanel.innerHTML = customsData[tab.dataset.market];
+        cPanel.innerHTML = metrologyData[tab.dataset.market];
       });
     });
   </script>
